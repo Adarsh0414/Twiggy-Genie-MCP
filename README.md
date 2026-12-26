@@ -61,7 +61,7 @@ MCP client ── Streamable HTTP ─┘   FastAPI/Uvicorn: REST, /mcp, React bu
 - On start the container runs `alembic upgrade head`, seeds the catalogue, then starts Uvicorn.
 - Render's health check path is `/`. It does not query the database. `/healthz` does, so frequent calls to it would keep Neon awake.
 - The order simulator stops querying the database when no order is active.
-- A free Render service sleeps when idle, so the first request after a quiet spell can take a minute or so. No keep-alive job is configured yet.
+- A free Render service sleeps when idle, so the first request after a quiet spell can take a minute or so. See [Render Free Tier Keep-Alive](#render-free-tier-keep-alive).
 
 ### Production environment variables
 Set in the Render dashboard. Secrets are never committed.
@@ -86,6 +86,9 @@ Set in the Render dashboard. Secrets are never committed.
 Production allows 20 requests a minute per client address, counted separately for each of these: evaluator token, sign-up, login, account deletion, new chat, resuming a chat and sending a chat message. The code's default is 120.
 
 Past the limit the server replies `429 Too many requests`; try again shortly. People on one network may share a limit. It does not cover `/mcp`. Counts are held in memory and reset on restart. This slows casual abuse and is not full protection, since a forged forwarding header can get around it.
+
+## Render Free Tier Keep-Alive
+To reduce sleeping from inactivity, a [cron-job.org](https://cron-job.org/) job requests `/favicon.ico` every 10 minutes. This is best effort, not an uptime guarantee.
 
 ## Connect an AI assistant over MCP
 The endpoint uses **Streamable HTTP**: the client sends MCP messages as HTTP requests to one URL. This server is stateless and replies with JSON. Every request needs the header `Authorization: Bearer <token>`, and the token decides whose profile, cart and orders are used.
