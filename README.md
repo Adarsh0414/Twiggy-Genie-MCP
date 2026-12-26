@@ -297,7 +297,7 @@ Still needing review: intents 6 (order from a restaurant by name), 9, 16, 23, 30
 - **Cost of the change:** more searches end in an order preview, so tool calls, tokens and latency went up.
 
 ## AI usage log
-Claude wrote the plan, code, tests and documents from my specification. I reviewed the project code and tested ordering with Gemini and MCP Inspector. Full log: [docs/project/AI_USAGE.md](docs/project/AI_USAGE.md).
+Claude (free version) wrote the plan, code, tests and documents from my specification. I reviewed the project code and tested ordering with Gemini and MCP Inspector. Full log: [docs/project/AI_USAGE.md](docs/project/AI_USAGE.md).
 
 ## Model choice
 Default is `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then `gemini-3.8-flash` if one is busy, rate limited or slow (20 s). Set `GEMINI_MODEL` and `GEMINI_FALLBACK_MODELS` to change this. Switching happens only at the start of a turn.
