@@ -15,9 +15,11 @@ Backend and REST API, 8 MCP tools, Genie chat agent, React web app, budget and s
 - MCP endpoint: `https://twiggy-genie-mcp-4oa5.onrender.com/mcp`
 - Code: https://github.com/Adarsh0414/Twiggy-Genie-MCP
 
+## Keep-alive
+A cron-job.org job is configured to reduce idle sleep (`../setup/DEPLOYMENT.md`).
+
 ## Left
-1. Set up the keep-alive job (`../setup/DEPLOYMENT.md`).
-2. Enter the details from `SUBMISSION_DETAILS.md` in the portal.
+1. Enter the details from `SUBMISSION_DETAILS.md` in the portal.
 
 ## Known limit
 In chat, a city named negatively ("not Hyderabad") can still be picked up if the model sends no city.

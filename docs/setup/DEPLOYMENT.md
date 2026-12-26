@@ -11,5 +11,5 @@ To repeat it:
 6. On the https URL, install the app on an Android phone and an iPhone, turn on airplane mode and reload to see the offline page. After a later deploy, reopen the app and check the Refresh notice.
 7. Keep it running until 31 January 2027.
 
-## Keep-alive (not set up yet)
-A free Render service sleeps after 15 minutes without traffic. To prevent this, have a scheduler such as cron-job.org send a GET to `/` every 10 minutes. Do not ping `/healthz`. Free instance hours (750 a month) are shared by all free services in the Render workspace.
+## Keep-alive
+A free Render service sleeps after 15 minutes without traffic. To reduce this, a cron-job.org job is configured to send a GET to `/favicon.ico` every 10 minutes. This is best effort, not an uptime guarantee. Do not ping `/healthz`. Free instance hours (750 a month) are shared by all free services in the Render workspace.
