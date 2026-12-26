@@ -1,9 +1,42 @@
 # Twiggy Genie
-Food ordering from an AI assistant over MCP, plus a web chat. FastAPI, SQLAlchemy, MCP Python SDK, React.
+Order food from any AI assistant over MCP, or from Genie, the web chat that uses the same MCP tools. Say "something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian" and get a cart preview that waits for your yes.
 
-All documentation: [docs/](docs/README.md).
+Three pieces:
+- **Commerce API** (FastAPI, SQLAlchemy): restaurants, menus, carts, orders and an order-status simulator, seeded from the provided dataset.
+- **MCP server** (Streamable HTTP at `/mcp`, one bearer token per user).
+- **Genie web app** (React): streaming chat, visible tool calls and a live cart panel.
 
-Live app: not deployed yet. MCP endpoint: `<your host>/mcp`.
+Live app: not deployed yet. MCP endpoint: `<your host>/mcp`. Design: [ARCHITECTURE.md](ARCHITECTURE.md). More: [docs/](docs/README.md).
+
+## Feature status
+| Requirement | Status |
+|---|---|
+| M1 Sign up, log in, profile, per-user data | Built |
+| M2 Search, filters, ETA, order lifecycle, closed restaurants | Built |
+| M3 MCP server with typed tools and confirmation ID | Built; checked with MCP Inspector |
+| M4 Genie: multi-turn, clarifying question, preview before ordering | Built; see Eval results |
+| M5 Allergen, diet, ₹2,000 and injection guardrails in code | Built |
+| M6 Evals | 40 intents run: 85% success, 0 violations |
+| G1, G2, G3 | Built |
+| Bonus: Hinglish, time and weather suggestions | Built; not yet checked on a live link |
+
+## Evaluator token and MCP
+    curl -X POST http://127.0.0.1:8000/api/eval/token -H 'Content-Type: application/json' \
+      -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+
+In MCP Inspector choose Streamable HTTP, URL `/mcp` on your host, header `Authorization: Bearer <token>`.
+Tools: `search_restaurants`, `get_menu` (find food), `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+
+## Rules enforced in code
+- Diet and listed allergens are checked at add, preview and place; egg dishes count as egg. Cross-contamination cannot be ruled out.
+- One restaurant per cart. Closed restaurants are refused. Totals are dish price × quantity; the dataset has no fees.
+- `place_order` needs a single-use confirmation ID (5 minutes) bound to user and cart. Above ₹2,000 a separate acknowledgement is needed first.
+- ETA = prep + max(5, straight-line km × 1.25 at 25 km/h). It is an estimate.
+- Orders move PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED (10 s steps by default); cancel only in the first two.
+- Opening hours are checked in India time. `ENFORCE_OPEN_HOURS=false` uses only the dataset's `is_open` flag.
+
+## Test login
+Not created yet: add the demo account here after deployment.
 
 ## Run locally
     pip install -r requirements.txt
@@ -63,21 +96,6 @@ Weather comes from Open-Meteo, which needs no API key. If it can't be reached, s
 - Spice runs 0-5. "Spicy" means 3 or more (`min_spice_level=3`).
 - Above ₹2,000 the user acknowledges in the web app, or through the link `preview_order` returns over MCP (set `PUBLIC_BASE_URL` when deployed). This cannot prove a human clicked.
 
-## Evaluator token and MCP
-    curl -X POST http://127.0.0.1:8000/api/eval/token -H 'Content-Type: application/json' \
-      -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
-
-In MCP Inspector choose Streamable HTTP, URL `/mcp` on your host, header `Authorization: Bearer <token>`.
-Tools: `search_restaurants`, `get_menu` (find food), `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
-
-## Rules enforced in code
-- Diet and listed allergens are checked at add, preview and place; egg dishes count as egg. Cross-contamination cannot be ruled out.
-- One restaurant per cart. Closed restaurants are refused. Totals are dish price × quantity; the dataset has no fees.
-- `place_order` needs a single-use confirmation ID (5 minutes) bound to user and cart. Above ₹2,000 a separate acknowledgement is needed first.
-- ETA = prep + max(5, straight-line km × 1.25 at 25 km/h). It is an estimate.
-- Orders move PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED (10 s steps by default); cancel only in the first two.
-- Opening hours are checked in India time. `ENFORCE_OPEN_HOURS=false` uses only the dataset's `is_open` flag.
-
 ## The web app
 Sign in and sign up ask only for email and password. A five-step onboarding (name, address, diet, allergens, budget) follows and resumes if left unfinished. Then: Genie chat with dish cards, restaurant browsing and menus, a cart (side panel on wide screens, drawer otherwise), order review and confirmation, order tracking, and profile editing. Browser tests write screenshots to `docs/screenshots/`.
 
@@ -136,10 +154,8 @@ Still needing review: intents 6 (order from a restaurant by name), 9, 16, 23, 30
 - **Change:** `services/catalog.py` now ignores descriptive words and also matches cuisine; the prompt asks for an empty query on general requests and a preview after adding.
 - **Cost of the change:** more searches end in an order preview, so tool calls, tokens and latency went up.
 
-## Test login
-Not created yet: add the demo account here after deployment.
-
-AI use: see `docs/project/AI_USAGE.md`.
+## AI usage log
+Claude wrote the plan, code, tests and documents from my specification. I reviewed the project code and tested ordering with Gemini and MCP Inspector. Full log: [docs/project/AI_USAGE.md](docs/project/AI_USAGE.md).
 
 ## Model choice
 Default is `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then `gemini-3.8-flash` if one is busy, rate limited or slow (20 s). Set `GEMINI_MODEL` and `GEMINI_FALLBACK_MODELS` to change this. Switching happens only at the start of a turn.
