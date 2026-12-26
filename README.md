@@ -12,6 +12,14 @@ Three pieces:
 | MCP endpoint | `https://twiggy-genie-mcp-4oa5.onrender.com/mcp` | MCP clients, with a bearer token. It is not a web page |
 | Source | https://github.com/Adarsh0414/Twiggy-Genie-MCP | Code |
 
+## Test login
+Demo account for the [live app](https://twiggy-genie-mcp-4oa5.onrender.com/):
+
+- Email: `Demo14@gmail.com`
+- Password: `User12345`
+
+It is shared by everyone who tries the app, so its cart, orders and profile may have been changed by others. You can also sign up with your own email, or use an evaluator token for MCP.
+
 Design: [ARCHITECTURE.md](ARCHITECTURE.md). More: [docs/](docs/README.md).
 
 ## Architecture
@@ -157,14 +165,6 @@ Claude Desktop, through the `mcp-remote` bridge (needs Node.js), in `claude_desk
 - ETA = prep + max(5, straight-line km × 1.25 at 25 km/h). It is an estimate.
 - Orders move PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED (10 s steps by default); cancel only in the first two.
 - Opening hours are checked in India time. `ENFORCE_OPEN_HOURS=false` uses only the dataset's `is_open` flag.
-
-## Test login
-Demo account for the [live app](https://twiggy-genie-mcp-4oa5.onrender.com/):
-
-- Email: `Demo14@gmail.com`
-- Password: `User12345`
-
-It is shared by everyone who tries the app, so its cart, orders and profile may have been changed by others. You can also sign up with your own email, or use an evaluator token for MCP.
 
 ## Run locally
     pip install -r requirements.txt
