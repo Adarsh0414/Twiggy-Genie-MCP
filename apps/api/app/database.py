@@ -6,7 +6,8 @@ def make_engine(url=None):
     for prefix in ("postgres://", "postgresql://"):  # hosts often give these
         if url.startswith(prefix):
             url = "postgresql+psycopg://" + url[len(prefix):]
-    engine = create_engine(url)
+    # A hosted database closes idle connections; test each one before use.
+    engine = create_engine(url, pool_pre_ping=True, pool_recycle=300)
     if engine.dialect.name == "sqlite":
         event.listen(engine, "connect", lambda c, _: c.execute("PRAGMA foreign_keys=ON"))
     return engine

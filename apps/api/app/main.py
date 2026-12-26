@@ -120,11 +120,18 @@ async def simulate(engine):
     def tick():
         with Session(engine) as s:
             orders.advance(s, interval)
+            return orders.has_active(s)
 
+    active, watch_until = True, 0.0  # check once at start for unfinished orders
     while True:
         await asyncio.sleep(1)
+        if orders.placed.is_set():
+            orders.placed.clear()
+            watch_until = time.monotonic() + 30  # covers the order's commit
+        if not active and time.monotonic() > watch_until:
+            continue
         try:
-            await asyncio.to_thread(tick)
+            active = await asyncio.to_thread(tick)
         except Exception:
             logging.exception("simulator tick failed")
 

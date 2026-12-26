@@ -1,3 +1,4 @@
+import threading
 """Preview -> confirm -> place. Every rule is re-checked at each step."""
 import hashlib, json, os, secrets
 from datetime import timedelta
@@ -91,6 +92,7 @@ def discard(s, user_id):
     s.commit()
 
 def place(s, user_id, confirmation_id):
+    placed.set()
     cart = get_cart(s, user_id, lock=True)  # serialises with cart edits and other placements
     conf = s.scalar(select(OrderConfirmation).where(
         OrderConfirmation.confirmation_hash == sha(confirmation_id or ""), OrderConfirmation.user_id == user_id,
@@ -200,6 +202,12 @@ def move(s, order_id, old, new, source):
     if done:
         s.add(StatusEvent(order_id=order_id, from_status=old, to_status=new, source=source))
     return done
+
+# Set when an order is placed, so the simulator can sleep (and let the database sleep) when idle.
+placed = threading.Event()
+
+def has_active(s):
+    return s.scalar(select(Order.id).where(Order.status.in_(FLOW[:-1])).limit(1)) is not None
 
 def advance(s, interval_seconds):
     due = s.execute(select(Order.id, Order.status).where(
