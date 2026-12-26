@@ -1,5 +1,11 @@
 # Changelog
 
+## 26 Dec 2026
+- Search ignores descriptive words and also matches cuisine; prompt updated. Eval task success went from 60% to 85% under the same scoring rule.
+- The order simulator stops querying the database when no order is active, so a hosted database can sleep.
+- Deployed to Render (Docker) with Neon PostgreSQL; production web app and MCP smoke test checked.
+- Docs updated for the deployment, with a demo login.
+
 ## 25 Dec 2026
 - PWA: manifest, icons, service worker, offline page, update notice, Install button, floating Genie.
 - Budget fix: a chat budget no longer outlives its chat; optional Profile order limit added (migration `d7f3b2a91c45`). Login page redesigned.

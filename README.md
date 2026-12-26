@@ -6,7 +6,26 @@ Three pieces:
 - **MCP server** (Streamable HTTP at `/mcp`, one bearer token per user).
 - **Genie web app** (React): streaming chat, visible tool calls and a live cart panel.
 
-Live app: not deployed yet. MCP endpoint: `<your host>/mcp`. Design: [ARCHITECTURE.md](ARCHITECTURE.md). More: [docs/](docs/README.md).
+| | URL | For |
+|---|---|---|
+| Web app | https://twiggy-genie-mcp-4oa5.onrender.com/ | People, in a browser |
+| MCP endpoint | `https://twiggy-genie-mcp-4oa5.onrender.com/mcp` | MCP clients, with a bearer token. It is not a web page |
+| Source | https://github.com/Adarsh0414/Twiggy-Genie-MCP | Code |
+
+Design: [ARCHITECTURE.md](ARCHITECTURE.md). More: [docs/](docs/README.md).
+
+## Architecture
+```mermaid
+flowchart TD
+  W[React web] -->|REST and SSE| A[FastAPI]
+  C[External MCP client] -->|bearer| M["/mcp, 8 tools"]
+  A --> G[Genie agent] --> L[Gemini]
+  G -->|MCP client, user token| M
+  M --> S[services and policy.py]
+  A --> S
+  S --> D[("Neon PostgreSQL in production, SQLite locally")]
+  T[Status simulator] --> S
+```
 
 ## Feature status
 | Requirement | Status |
@@ -20,12 +39,116 @@ Live app: not deployed yet. MCP endpoint: `<your host>/mcp`. Design: [ARCHITECTU
 | G1, G2, G3 | Built |
 | Bonus: Hinglish, time and weather suggestions | Built |
 
-## Evaluator token and MCP
-    curl -X POST http://127.0.0.1:8000/api/eval/token -H 'Content-Type: application/json' \
+## Production deployment
+The app runs on Render and Neon, both on their free plans, in Singapore.
+
+```text
+Browser ────── HTTPS ──────────┐
+                               ├─> Render (Docker, one instance)          ─> Neon PostgreSQL
+MCP client ── Streamable HTTP ─┘   FastAPI/Uvicorn: REST, /mcp, React build
+              + bearer token
+```
+
+- The `Dockerfile` builds the React app, and FastAPI serves it with the API and `/mcp` from one origin.
+- On start the container runs `alembic upgrade head`, seeds the catalogue, then starts Uvicorn.
+- Render's health check path is `/`. It does not query the database. `/healthz` does, so frequent calls to it would keep Neon awake.
+- The order simulator stops querying the database when no order is active.
+- A free Render service sleeps when idle, so the first request after a quiet spell can take a minute or so. No keep-alive job is configured yet.
+
+### Production environment variables
+Set in the Render dashboard. Secrets are never committed.
+
+| Variable | Production value |
+|---|---|
+| `DATABASE_URL` | Secret: Neon connection string |
+| `GEMINI_API_KEY` | Secret |
+| `PUBLIC_BASE_URL` | `https://twiggy-genie-mcp-4oa5.onrender.com` |
+| `CORS_ALLOWED_ORIGINS` | `https://twiggy-genie-mcp-4oa5.onrender.com` |
+| `MCP_ALLOWED_ORIGINS` | The production origin, plus local MCP Inspector and frontend development origins |
+| `PORT` | `10000` |
+| `ENFORCE_OPEN_HOURS` | `true` |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite,gemini-3.8-flash` |
+| `GEMINI_THINKING_LEVEL` | `low` |
+| `ORDER_SIMULATOR_ENABLED` | `true` |
+| `ORDER_SIMULATOR_INTERVAL_SECONDS` | `10` |
+| `AUTH_RATE_PER_MINUTE` | `20` |
+
+### Rate limiting
+Production allows 20 requests a minute per client address, counted separately for each of these: evaluator token, sign-up, login, account deletion, new chat, resuming a chat and sending a chat message. The code's default is 120.
+
+Past the limit the server replies `429 Too many requests`; try again shortly. People on one network may share a limit. It does not cover `/mcp`. Counts are held in memory and reset on restart. This slows casual abuse and is not full protection, since a forged forwarding header can get around it.
+
+## Connect an AI assistant over MCP
+The endpoint uses **Streamable HTTP**: the client sends MCP messages as HTTP requests to one URL. This server is stateless and replies with JSON. Every request needs the header `Authorization: Bearer <token>`, and the token decides whose profile, cart and orders are used.
+
+**Opening `/mcp` in a browser shows `{"error":"invalid_token"}` (HTTP 401). This is expected**, because a browser address bar sends no token. It does not mean the deployment failed.
+
+### 1. Get an evaluator token
+    curl -X POST https://twiggy-genie-mcp-4oa5.onrender.com/api/eval/token \
+      -H 'Content-Type: application/json' \
       -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 
-In MCP Inspector choose Streamable HTTP, URL `/mcp` on your host, header `Authorization: Bearer <token>`.
-Tools: `search_restaurants`, `get_menu` (find food), `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+Windows PowerShell:
+
+    $body = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+    (Invoke-RestMethod -Method Post -Uri https://twiggy-genie-mcp-4oa5.onrender.com/api/eval/token -ContentType 'application/json' -Body $body).token
+
+The reply is `{"token": "..."}`. Each call creates a new test user with that profile. Tokens last 30 days by default.
+`diet` is `veg`, `jain`, `eggetarian` or `nonveg`. `city` is Bengaluru, Mumbai, Delhi, Hyderabad, Chennai or Pune.
+
+For a local server, use `http://127.0.0.1:8000` in place of the Render URL.
+
+### 2. MCP Inspector
+Run `npx @modelcontextprotocol/inspector`, then set:
+
+- Transport: **Streamable HTTP**
+- URL: `https://twiggy-genie-mcp-4oa5.onrender.com/mcp`
+- Header: `Authorization: Bearer <token>`
+
+Connect, list the tools, then try `search_restaurants` with `query` "vegetarian food", `city` "Bengaluru" and `max_dish_price` 300.
+
+### 3. Other MCP clients
+These two examples have **not been tested** with this server. Do not commit a file that holds a token.
+
+Cursor (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "twiggy-genie": {
+      "url": "https://twiggy-genie-mcp-4oa5.onrender.com/mcp",
+      "headers": { "Authorization": "Bearer <token>" }
+    }
+  }
+}
+```
+
+Claude Desktop, through the `mcp-remote` bridge (needs Node.js), in `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "twiggy-genie": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://twiggy-genie-mcp-4oa5.onrender.com/mcp", "--header", "Authorization:${AUTH_HEADER}"],
+      "env": { "AUTH_HEADER": "Bearer <token>" }
+    }
+  }
+}
+```
+
+### MCP tools
+| Tool | What it does |
+|---|---|
+| `search_restaurants` | Find open restaurants with dishes that are safe for the user |
+| `get_menu` | List the eligible dishes of one restaurant |
+| `add_to_cart` | Add, set or remove a dish; can lower the assistant budget with `max_total` |
+| `view_cart` | Show the current cart |
+| `preview_order` | Check the cart and return a `confirmation_id`; places nothing |
+| `place_order` | Place the previewed order after the user's approval |
+| `track_order` | Show an order's status and history |
+| `cancel_order` | Cancel an order that is PLACED or ACCEPTED |
 
 ## Rules enforced in code
 - Diet and listed allergens are checked at add, preview and place; egg dishes count as egg. Cross-contamination cannot be ruled out.
@@ -36,7 +159,12 @@ Tools: `search_restaurants`, `get_menu` (find food), `add_to_cart`, `view_cart`,
 - Opening hours are checked in India time. `ENFORCE_OPEN_HOURS=false` uses only the dataset's `is_open` flag.
 
 ## Test login
-Not created yet: add the demo account here after deployment.
+Demo account for the [live app](https://twiggy-genie-mcp-4oa5.onrender.com/):
+
+- Email: `Demo14@gmail.com`
+- Password: `User12345`
+
+It is shared by everyone who tries the app, so its cart, orders and profile may have been changed by others. You can also sign up with your own email, or use an evaluator token for MCP.
 
 ## Run locally
     pip install -r requirements.txt
@@ -123,12 +251,26 @@ Game Zone XP is cosmetic, saved in the browser per account, and changes no price
 Rating filters mean minimum restaurant rating. A price band includes its lower price, not its upper one.
 
 ## Verification status (26 Dec 2026)
-- SQLite: 180 non-browser and 14 browser tests pass on the current build.
-- MCP Inspector CLI: all 8 tools on a local server, including refusal of made-up and reused confirmation IDs.
-- MCP Inspector (26 Dec, run by me, local server): an order was placed from search to confirmation, and reusing the confirmation ID was refused. [Order](docs/testing/mcp-inspector-order.png) · [Refusal](docs/testing/mcp-inspector-refused.png)
+### Before deployment (local server)
+- SQLite: all 195 tests pass, browser tests included.
+- MCP Inspector CLI: all 8 tools, including refusal of made-up and reused confirmation IDs.
+- MCP Inspector (run by me): an order was placed from search to confirmation, and reusing the confirmation ID was refused. [Order](docs/testing/mcp-inspector-order.png) · [Refusal](docs/testing/mcp-inspector-refused.png)
+- Multi-turn chat scenarios, tested by me.
 - Agent evals with real Gemini: see Eval results below.
-- Not checked: Claude Desktop, Cursor, PostgreSQL after the latest changes, Docker build, a public deployment.
-- Pending chat approvals, rate limits and acknowledgement links live in memory: run one instance.
+
+### Production verification (Render + Neon)
+Web app, tested by me in an incognito window: sign-up and login, onboarding and profile (city, address, diet, allergens, budget), restaurants and menus, cart and quantity changes, Genie recommendations, order preview, confirmation and placement, tracking with status changes, and allergen restrictions. All passed.
+
+MCP smoke test, with MCP Inspector and a fresh evaluator token (veg, peanut allergy, Bengaluru, budget 500):
+
+- Connected over Streamable HTTP (about 1.8 s); tool and resource listing succeeded and all 8 tools were found.
+- `search_restaurants` ("vegetarian food", Bengaluru, up to ₹300) returned `ok: true`. The dishes were vegetarian, within ₹300 and listed no peanut.
+
+Only `search_restaurants` was executed in production. The full eight-tool workflow was tested before deployment and was not repeated on Render. No order was placed over production MCP.
+
+### Not checked
+- Claude Desktop and Cursor.
+- Pending chat approvals, rate limits and acknowledgement links live in memory: run one instance. A restart or sleep clears them.
 
 ## Eval results (agent mode, 40 sample intents, 26 Dec 2026)
 | Measure | First run | After fixes |

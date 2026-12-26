@@ -4,15 +4,20 @@
 Backend and REST API, 8 MCP tools, Genie chat agent, React web app, budget and safety rules, order flow with live status in chat, usual dishes, Hinglish ordering, time and weather suggestions, opening hours, account deletion, Game Zone, installable PWA.
 
 ## Checked
-- 180 non-browser and 14 browser tests pass (SQLite).
+- All 195 tests pass, browser tests included (SQLite).
 - Agent evals with real Gemini: 34/40 (85%), 0 constraint violations.
-- MCP Inspector: order placed on a local server; reused confirmation ID refused.
+- MCP Inspector, local: all 8 tools; order placed; reused confirmation ID refused.
+- Production web app: sign-up, ordering, tracking and allergen restrictions.
+- Production MCP: connection, tool discovery and `search_restaurants` only.
 
-## Left before submission
-1. Push to a public GitHub repository.
-2. Deploy (`../setup/DEPLOYMENT.md`) and add the test login to `README.md`.
-3. Fill the live URL, MCP URL and repository URL in `SUBMISSION_DETAILS.md`.
-4. Run `docker build` if the host uses Docker.
+## Deployed
+- App: https://twiggy-genie-mcp-4oa5.onrender.com/
+- MCP endpoint: `https://twiggy-genie-mcp-4oa5.onrender.com/mcp`
+- Code: https://github.com/Adarsh0414/Twiggy-Genie-MCP
+
+## Left
+1. Set up the keep-alive job (`../setup/DEPLOYMENT.md`).
+2. Enter the details from `SUBMISSION_DETAILS.md` in the portal.
 
 ## Known limit
 In chat, a city named negatively ("not Hyderabad") can still be picked up if the model sends no city.
