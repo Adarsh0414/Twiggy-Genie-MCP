@@ -1,0 +1,121 @@
+restaurant_id,city,original_name,cuisine_field,menu_item_count,dominant_menu_category,category_match,name_category_claim,mismatch_reason,display_name
+R001,Bengaluru,Chaat Hub 1,South Indian,25,South Indian,True,Chaat,name says Chaat; menu is South Indian,The Banana Leaf
+R002,Mumbai,Dosa Express 2,South Indian,25,South Indian,True,Dosa,,Dosa Express 2
+R003,Delhi,Royal Point 3,Chinese,25,Chinese,True,,,Royal Point 3
+R004,Hyderabad,Royal Corner 4,Biryani,25,Biryani,True,,,Royal Corner 4
+R005,Pune,Tadka Junction 5,Street Food,25,Street Food,True,,,Tadka Junction 5
+R006,Chennai,Sweet House 6,Healthy,25,Healthy,True,Sweet,name says Sweet; menu is Healthy,The Sprout Room
+R007,Bengaluru,Dosa Junction 7,Desserts,25,Desserts,True,Dosa,name says Dosa; menu is Desserts,The Royal Dessert Atelier
+R008,Mumbai,Dosa Cafe 8,Street Food,25,Street Food,True,Dosa,name says Dosa; menu is Street Food,Gali Gupshup
+R009,Delhi,Dragon Express 9,North Indian,25,North Indian,True,Dragon,name says Dragon; menu is North Indian,The Copper Tandoor
+R010,Hyderabad,Tiffin Hub 10,South Indian,25,South Indian,True,Tiffin,,Tiffin Hub 10
+R011,Pune,Desi Darbar 11,Chinese,25,Chinese,True,,,Desi Darbar 11
+R012,Chennai,Desi House 12,Biryani,25,Biryani,True,,,Desi House 12
+R013,Bengaluru,Spice Junction 13,Street Food,25,Street Food,True,,,Spice Junction 13
+R014,Mumbai,Urban Kitchen 14,Healthy,25,Healthy,True,,,Urban Kitchen 14
+R015,Delhi,Spice Kitchen 15,Seafood,25,Seafood,True,,,Spice Kitchen 15
+R016,Hyderabad,Spice Kitchen 16,Seafood,25,Seafood,True,,,Spice Kitchen 16
+R017,Pune,Masala Kitchen 17,North Indian,25,North Indian,True,,,Masala Kitchen 17
+R018,Chennai,Masala Junction 18,South Indian,25,South Indian,True,,,Masala Junction 18
+R019,Bengaluru,Royal Co 19,Chinese,25,Chinese,True,,,Royal Co 19
+R020,Mumbai,Green House 20,Biryani,25,Biryani,True,Green,name says Green; menu is Biryani,The Dum Pot
+R021,Delhi,Dosa Cafe 21,Street Food,25,Street Food,True,Dosa,name says Dosa; menu is Street Food,The Chowpatty Cart
+R022,Hyderabad,Tiffin Express 22,Seafood,25,Seafood,True,Tiffin,name says Tiffin; menu is Seafood,The Harbour Table
+R023,Pune,Chaat Point 23,Desserts,25,Desserts,True,Chaat,name says Chaat; menu is Desserts,Kesar Mithai Room
+R024,Chennai,Urban Darbar 24,Seafood,25,Seafood,True,,,Urban Darbar 24
+R025,Bengaluru,Dosa Co 25,North Indian,25,North Indian,True,Dosa,name says Dosa; menu is North Indian,Punjab Rasoi
+R026,Mumbai,Urban Co 26,South Indian,25,South Indian,True,,,Urban Co 26
+R027,Delhi,Sweet House 27,Chinese,25,Chinese,True,Sweet,name says Sweet; menu is Chinese,The Red Lantern
+R028,Hyderabad,Urban Express 28,Biryani,25,Biryani,True,,,Urban Express 28
+R029,Pune,Tadka Junction 29,South Indian,25,South Indian,True,,,Tadka Junction 29
+R030,Chennai,Green Express 30,Healthy,25,Healthy,True,Green,,Green Express 30
+R031,Bengaluru,Biryani Express 31,Desserts,25,Desserts,True,Biryani,name says Biryani; menu is Desserts,Saffron & Sugar House
+R032,Mumbai,Dosa Point 32,Seafood,25,Seafood,True,Dosa,name says Dosa; menu is Seafood,Neer Catch
+R033,Delhi,Tadka Express 33,North Indian,25,North Indian,True,,,Tadka Express 33
+R034,Hyderabad,Chaat Darbar 34,South Indian,25,South Indian,True,Chaat,name says Chaat; menu is South Indian,Filter & Ghee
+R035,Pune,Dosa Point 35,Chinese,25,Chinese,True,Dosa,name says Dosa; menu is Chinese,Wok & Ember
+R036,Chennai,Sweet Kitchen 36,Biryani,25,Biryani,True,Sweet,name says Sweet; menu is Biryani,Nawab's Handi
+R037,Bengaluru,Urban Co 37,Street Food,25,Street Food,True,,,Urban Co 37
+R038,Mumbai,Dosa Point 38,Healthy,25,Healthy,True,Dosa,name says Dosa; menu is Healthy,Millet & Leaf
+R039,Delhi,Sweet Kitchen 39,Desserts,25,Desserts,True,Sweet,,Sweet Kitchen 39
+R040,Hyderabad,Sweet Express 40,Seafood,25,Seafood,True,Sweet,name says Sweet; menu is Seafood,The Fisherman's Wharf
+R041,Pune,Dosa House 41,North Indian,25,North Indian,True,Dosa,name says Dosa; menu is North Indian,The Amber Courtyard
+R042,Chennai,Biryani Co 42,South Indian,25,South Indian,True,Biryani,name says Biryani; menu is South Indian,Curry Leaf House
+R043,Bengaluru,Grill Co 43,North Indian,25,North Indian,True,Grill,,Grill Co 43
+R044,Mumbai,Chaat Corner 44,Biryani,25,Biryani,True,Chaat,name says Chaat; menu is Biryani,Zafran Dum House
+R045,Delhi,Chaat Corner 45,Street Food,25,Street Food,True,Chaat,,Chaat Corner 45
+R046,Hyderabad,Royal Kitchen 46,Healthy,25,Healthy,True,,,Royal Kitchen 46
+R047,Pune,Coastal Point 47,Desserts,25,Desserts,True,Coastal,name says Coastal; menu is Desserts,The Velvet Spoon
+R048,Chennai,Chaat House 48,Seafood,25,Seafood,True,Chaat,name says Chaat; menu is Seafood,Konkan Tide
+R049,Bengaluru,Chaat House 49,North Indian,25,North Indian,True,Chaat,name says Chaat; menu is North Indian,Makhani House
+R050,Mumbai,Spice Point 50,Street Food,25,Street Food,True,,,Spice Point 50
+R051,Delhi,Dosa Junction 51,Chinese,25,Chinese,True,Dosa,name says Dosa; menu is Chinese,The Jade Table
+R052,Hyderabad,Urban Junction 52,Biryani,25,Biryani,True,,,Urban Junction 52
+R053,Pune,Dosa Cafe 53,Street Food,25,Street Food,True,Dosa,name says Dosa; menu is Street Food,Nukkad Stories
+R054,Chennai,Tiffin Corner 54,Healthy,25,Healthy,True,Tiffin,name says Tiffin; menu is Healthy,The Balanced Bowl
+R055,Bengaluru,Desi Cafe 55,Desserts,25,Desserts,True,,,Desi Cafe 55
+R056,Mumbai,Tadka Cafe 56,Seafood,25,Seafood,True,,,Tadka Cafe 56
+R057,Delhi,Tadka Co 57,Healthy,25,Healthy,True,,,Tadka Co 57
+R058,Hyderabad,Dosa Darbar 58,South Indian,25,South Indian,True,Dosa,,Dosa Darbar 58
+R059,Pune,Grill Cafe 59,Chinese,25,Chinese,True,Grill,name says Grill; menu is Chinese,Golden Wok House
+R060,Chennai,Masala House 60,Biryani,25,Biryani,True,,,Masala House 60
+R061,Bengaluru,Royal Darbar 61,Street Food,25,Street Food,True,,,Royal Darbar 61
+R062,Mumbai,Dragon Point 62,Healthy,25,Healthy,True,Dragon,name says Dragon; menu is Healthy,Wholesome Harvest
+R063,Delhi,Tiffin Darbar 63,Desserts,25,Desserts,True,Tiffin,name says Tiffin; menu is Desserts,Rose & Cardamom Desserts
+R064,Hyderabad,Spice House 64,South Indian,25,South Indian,True,,,Spice House 64
+R065,Pune,Desi Darbar 65,North Indian,25,North Indian,True,,,Desi Darbar 65
+R066,Chennai,Dragon Hub 66,South Indian,25,South Indian,True,Dragon,name says Dragon; menu is South Indian,The Temple Tiffin
+R067,Bengaluru,Dragon Hub 67,Chinese,25,Chinese,True,Dragon,,Dragon Hub 67
+R068,Mumbai,Masala Cafe 68,Biryani,25,Biryani,True,,,Masala Cafe 68
+R069,Delhi,Dragon Kitchen 69,Street Food,25,Street Food,True,Dragon,name says Dragon; menu is Street Food,Bazaar Bites
+R070,Hyderabad,Biryani Hub 70,Healthy,25,Healthy,True,Biryani,name says Biryani; menu is Healthy,The Fresh Orchard
+R071,Pune,Tiffin Cafe 71,South Indian,25,South Indian,True,Tiffin,,Tiffin Cafe 71
+R072,Chennai,Biryani Cafe 72,Seafood,25,Seafood,True,Biryani,name says Biryani; menu is Seafood,The Salted Net
+R073,Bengaluru,Tadka Cafe 73,North Indian,25,North Indian,True,,,Tadka Cafe 73
+R074,Mumbai,Desi Kitchen 74,South Indian,25,South Indian,True,,,Desi Kitchen 74
+R075,Delhi,Coastal Corner 75,Chinese,25,Chinese,True,Coastal,name says Coastal; menu is Chinese,Silk Road Noodle Room
+R076,Hyderabad,Tiffin Express 76,Biryani,25,Biryani,True,Tiffin,name says Tiffin; menu is Biryani,The Sealed Handi
+R077,Pune,Green Cafe 77,Street Food,25,Street Food,True,Green,name says Green; menu is Street Food,The Pav Stop
+R078,Chennai,Tadka Junction 78,North Indian,25,North Indian,True,,,Tadka Junction 78
+R079,Bengaluru,Spice Kitchen 79,Desserts,25,Desserts,True,,,Spice Kitchen 79
+R080,Mumbai,Sweet Point 80,Seafood,25,Seafood,True,Sweet,name says Sweet; menu is Seafood,Blue Anchor Kitchen
+R081,Delhi,Sweet Kitchen 81,North Indian,25,North Indian,True,Sweet,name says Sweet; menu is North Indian,The Royal Rasoi
+R082,Hyderabad,Green Hub 82,South Indian,25,South Indian,True,Green,name says Green; menu is South Indian,Ghee Roast Room
+R083,Pune,Dragon Point 83,Chinese,25,Chinese,True,Dragon,,Dragon Point 83
+R084,Chennai,Tadka Point 84,Biryani,25,Biryani,True,,,Tadka Point 84
+R085,Bengaluru,Sweet Corner 85,South Indian,25,South Indian,True,Sweet,name says Sweet; menu is South Indian,The Sambar Pot
+R086,Mumbai,Tadka Co 86,Healthy,25,Healthy,True,,,Tadka Co 86
+R087,Delhi,Dosa Co 87,Desserts,25,Desserts,True,Dosa,name says Dosa; menu is Desserts,The Jamun Parlour
+R088,Hyderabad,Masala Express 88,Seafood,25,Seafood,True,,,Masala Express 88
+R089,Pune,Spice Express 89,North Indian,25,North Indian,True,,,Spice Express 89
+R090,Chennai,Tiffin Junction 90,South Indian,25,South Indian,True,Tiffin,,Tiffin Junction 90
+R091,Bengaluru,Sweet Junction 91,Chinese,25,Chinese,True,Sweet,name says Sweet; menu is Chinese,The Bamboo Court
+R092,Mumbai,Chaat Darbar 92,Chinese,25,Chinese,True,Chaat,name says Chaat; menu is Chinese,Lotus Wok
+R093,Delhi,Biryani Express 93,Street Food,25,Street Food,True,Biryani,name says Biryani; menu is Street Food,Chowk Chatkara
+R094,Hyderabad,Spice House 94,Healthy,25,Healthy,True,,,Spice House 94
+R095,Pune,Urban Express 95,Desserts,25,Desserts,True,,,Urban Express 95
+R096,Chennai,Biryani Hub 96,Seafood,25,Seafood,True,Biryani,name says Biryani; menu is Seafood,Monsoon Shore
+R097,Bengaluru,Dosa Junction 97,North Indian,25,North Indian,True,Dosa,name says Dosa; menu is North Indian,Kesari Dhaba
+R098,Mumbai,Dosa Junction 98,South Indian,25,South Indian,True,Dosa,,Dosa Junction 98
+R099,Delhi,Coastal Co 99,Seafood,25,Seafood,True,Coastal,,Coastal Co 99
+R100,Hyderabad,Masala Point 100,Biryani,25,Biryani,True,,,Masala Point 100
+R101,Pune,Dosa Darbar 101,Street Food,25,Street Food,True,Dosa,name says Dosa; menu is Street Food,The Golgappa Lane
+R102,Chennai,Coastal Express 102,Healthy,25,Healthy,True,Coastal,name says Coastal; menu is Healthy,Sage & Grain
+R103,Bengaluru,Green Cafe 103,Desserts,25,Desserts,True,Green,name says Green; menu is Desserts,Cocoa & Kulfi Lane
+R104,Mumbai,Chaat Express 104,Seafood,25,Seafood,True,Chaat,name says Chaat; menu is Seafood,The Pearl Catch
+R105,Delhi,Spice Junction 105,North Indian,25,North Indian,True,,,Spice Junction 105
+R106,Hyderabad,Tadka House 106,Healthy,25,Healthy,True,,,Tadka House 106
+R107,Pune,Masala Express 107,Chinese,25,Chinese,True,,,Masala Express 107
+R108,Chennai,Grill Darbar 108,Biryani,25,Biryani,True,Grill,name says Grill; menu is Biryani,Basmati Durbar
+R109,Bengaluru,Urban Junction 109,Street Food,25,Street Food,True,,,Urban Junction 109
+R110,Mumbai,Urban Darbar 110,Healthy,25,Healthy,True,,,Urban Darbar 110
+R111,Delhi,Sweet Co 111,Desserts,25,Desserts,True,Sweet,,Sweet Co 111
+R112,Hyderabad,Coastal Corner 112,Seafood,25,Seafood,True,Coastal,,Coastal Corner 112
+R113,Pune,Coastal Kitchen 113,North Indian,25,North Indian,True,Coastal,name says Coastal; menu is North Indian,The Brass Thali
+R114,Chennai,Coastal Point 114,South Indian,25,South Indian,True,Coastal,name says Coastal; menu is South Indian,Malgudi Table
+R115,Bengaluru,Urban Point 115,Chinese,25,Chinese,True,,,Urban Point 115
+R116,Mumbai,Tiffin Co 116,Biryani,25,Biryani,True,Tiffin,name says Tiffin; menu is Biryani,The Copper Degh
+R117,Delhi,Dragon Corner 117,Street Food,25,Street Food,True,Dragon,name says Dragon; menu is Street Food,Mela Street Kitchen
+R118,Hyderabad,Biryani Corner 118,Healthy,25,Healthy,True,Biryani,name says Biryani; menu is Healthy,The Light Table
+R119,Pune,Urban Kitchen 119,Desserts,25,Desserts,True,,,Urban Kitchen 119
+R120,Chennai,Urban Point 120,Chinese,25,Chinese,True,,,Urban Point 120

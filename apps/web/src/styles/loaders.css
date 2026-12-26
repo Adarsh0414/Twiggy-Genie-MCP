@@ -1,0 +1,33 @@
+.skgrid { display: grid; gap: var(--s4) }
+.skcard { display: grid; align-content: start; background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden }
+.sk { display: block; height: 14px; margin: 0 var(--s3); border-radius: 6px; background: linear-gradient(100deg, var(--sage) 40%, var(--ivory) 50%, var(--sage) 60%) 0 0 / 250% 100%; animation: shimmer 1.6s linear infinite }
+.sk-img { height: auto; aspect-ratio: 16 / 10; margin: 0; border-radius: 0 }
+.sk.short { width: 60% } .sk.shorter { width: 40% }
+.loadbox, .lampwake { display: grid; justify-items: center; gap: var(--s3); padding: var(--s6) }
+.loadbox svg { fill: var(--sage); stroke: var(--olive-deep); stroke-width: 3; max-width: 100% }
+.road { stroke-dasharray: 8 6; animation: road .5s linear infinite }
+.ride { animation: bob .5s ease-in-out infinite alternate }
+.cooking { display: flex; align-items: center; gap: var(--s3) }
+.cooking path, .lampwake path { fill: none; stroke-width: 3; stroke-linecap: round }
+.pot, .cooking .pot { fill: var(--sage); stroke: var(--olive-deep) }
+.steam { stroke: var(--brass); animation: rise 1.4s ease-in-out infinite }
+.cooking .smoke, .lampwake .smoke { stroke: #2f8f6b; animation: rise 2s ease-in-out infinite }
+.lampwake { min-height: 100vh; align-content: center }
+.lampwake .lamp { fill: #d99a2b; stroke: var(--brass-ink); animation: glow 1.2s ease-out both }
+.lampwake .smoke { stroke: #d99a2b }
+.lampname { font: 500 var(--t-xl) var(--serif); animation: appear .8s .3s both }
+.bounce { font-size: 3rem; animation: bob .45s ease-in-out infinite alternate }
+@keyframes shimmer { from { background-position: 100% 0 } to { background-position: -50% 0 } }
+@keyframes road { to { stroke-dashoffset: -14 } }
+@keyframes bob { to { transform: translateY(-6px) } }
+@keyframes rise { 0% { opacity: 0; transform: translateY(6px) } 50% { opacity: 1 } 100% { opacity: 0; transform: translateY(-4px) } }
+@keyframes glow { from { opacity: .35 } to { opacity: 1 } }
+@keyframes appear { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .sk, .road, .ride, .steam, .cooking .smoke, .lampwake *, .bounce { animation: none !important } }
+.sk-body { display: grid; gap: var(--s2); align-content: start; padding: var(--s3) 0 }
+.cards .sk-body { min-height: 125px }
+.dishes .sk-body { min-height: 168px }
+.skplace > div { display: grid; gap: var(--s2); align-content: start; min-height: 148px }
+.featured-grid .skplace .sk { margin: 0 }
+.featured-grid .place:first-child .skplace > div { min-height: 164px }
+@media (min-width: 1181px) { .featured-grid .place:not(:first-child) .skplace > div { min-height: 180px } }

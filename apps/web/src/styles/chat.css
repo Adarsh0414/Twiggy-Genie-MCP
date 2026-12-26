@@ -1,0 +1,66 @@
+/* V5 part 7: the chat as a concierge workspace */
+body[data-page="chat"] .chat { background: radial-gradient(60% 45% at 50% 30%, rgb(255 244 214 / .55), transparent 70%), linear-gradient(rgb(255 250 240 / .18), rgb(255 250 240 / .18)), url("/images/backgrounds/chat.webp") center / cover fixed, var(--ivory); }
+.chat-scroll { display: flex; flex-direction: column; width: 100%; max-width: 900px; margin: 0 auto }
+.messages { width: 100% }
+.welcome { display: grid; gap: var(--s4); max-width: none; width: 100%; margin: auto; padding: 0; background: none; border: 0 }
+.welcome-hero { display: grid; justify-items: center; gap: var(--s3); text-align: center; padding: var(--s3) var(--s5) var(--s5); border-radius: var(--r-l); background: radial-gradient(closest-side, rgb(255 254 250 / .96) 60%, rgb(255 254 250 / .82)); border: 1px solid rgb(181 138 85 / .4); box-shadow: var(--lift) }
+.welcome-hero h2 { text-wrap: balance } .welcome-hero p { max-width: 52ch; color: var(--muted) }
+.welcome .prompts { justify-content: center }
+.welcome .prompts .btn { border-color: rgb(181 138 85 / .55); text-align: center }
+.welcome .prompts .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--lift-hover) }
+.discover { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s4); align-items: stretch }
+.discover > section { background: rgb(255 254 250 / .93); border: 1px solid rgb(181 138 85 / .35); border-radius: var(--r-l); padding: var(--s4); min-width: 0 }
+.discover h3 { margin-bottom: var(--s2) }
+.discover .dishes { grid-template-columns: minmax(0, 1fr) }
+.discover .picks .dish { flex-direction: row }
+.discover .picks .dish > .food { width: 108px; flex: none; aspect-ratio: auto; align-self: stretch }
+.quest-teaser { display: flex; align-items: center; gap: var(--s4) }
+.quest-teaser img { flex: none; object-fit: contain } .quest-teaser div { display: grid; gap: var(--s2); justify-items: start }
+
+.genie-stage { position: relative; isolation: isolate; width: 216px; height: 216px; flex: none; margin-bottom: 4px }
+.genie-stage .genie-mascot { width: 100%; height: 100% }
+.genie-stage::before { content: ''; position: absolute; inset: -6% -14%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 224 150 / .75), rgb(95 154 134 / .32) 62%, transparent) }
+.smoke { position: absolute; left: 50%; bottom: -10px; z-index: -1; width: 0 }
+.smoke i { position: absolute; bottom: 0; width: 62px; height: 40px; border-radius: 50%; filter: blur(9px); background: radial-gradient(closest-side, rgb(120 170 150 / .75), rgb(120 170 150 / 0)); opacity: .8 }
+.smoke i:nth-child(1) { left: -58px } .smoke i:nth-child(2) { left: -18px; bottom: 8px; background: radial-gradient(closest-side, rgb(181 138 85 / .65), transparent) }
+.smoke i:nth-child(3) { left: -2px } .smoke i:nth-child(4) { left: -42px; bottom: 16px } .smoke i:nth-child(5) { left: 10px; bottom: 12px; background: radial-gradient(closest-side, rgb(223 196 140 / .8), transparent) }
+.genie-stage.small { width: 112px; height: 112px } .genie-stage.small .smoke i { width: 42px; height: 28px }
+@media (prefers-reduced-motion: no-preference) {
+  .smoke i { animation: vapour 5s ease-in-out infinite }
+  .smoke i:nth-child(2) { animation-delay: -1s } .smoke i:nth-child(3) { animation-delay: -2s } .smoke i:nth-child(4) { animation-delay: -3s } .smoke i:nth-child(5) { animation-delay: -4s }
+}
+@keyframes vapour { 0% { transform: translateY(10px) scale(.7); opacity: 0 } 35% { opacity: .9 } 100% { transform: translate(14px, -30px) scale(1.4); opacity: 0 } }
+
+.genie { grid-template-columns: 46px minmax(0, 1fr) }
+.avatar { width: 46px; height: 46px; border: 1px solid rgb(181 138 85 / .5) }
+.avatar svg { width: 30px; height: 30px } .avatar img { width: 44px; height: 44px }
+.reply > .md, .reply > .typing { background: rgb(255 254 250 / .95); border: 1px solid var(--line); border-radius: var(--r-s) var(--r-l) var(--r-l); padding: var(--s3) var(--s4); box-shadow: var(--lift) }
+.reply > .typing { padding-top: 0; padding-bottom: 0 }
+.messages .you { border: 1px solid rgb(64 86 68 / .25) }
+.celebrate { position: relative; width: max-content }
+.sparks i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); opacity: 0 }
+@media (prefers-reduced-motion: no-preference) { .sparks i { animation: spark 1s ease-out 2 } .genie { animation: arrive .25s ease-out } }
+.sparks i:nth-child(1) { --x: -70px; --y: -26px } .sparks i:nth-child(2) { --x: 70px; --y: -30px } .sparks i:nth-child(3) { --x: -50px; --y: 28px }
+.sparks i:nth-child(4) { --x: 55px; --y: 26px } .sparks i:nth-child(5) { --x: 0px; --y: -42px } .sparks i:nth-child(6) { --x: 90px; --y: 4px }
+@keyframes spark { 0% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(var(--x), var(--y)) } }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px) } }
+
+.composer-wrap { width: 100%; max-width: 900px; margin: 0 auto; background: linear-gradient(transparent, rgb(245 241 232 / .92) 45%) }
+.composer { border-radius: 30px; padding: var(--s2) var(--s2) var(--s2) var(--s3); border: 1px solid rgb(181 138 85 / .65) }
+.composer .btn { width: 46px; min-height: 46px; border-radius: 50% }
+.hint { font-size: var(--t-xs); color: var(--graphite); text-align: center; padding-top: var(--s1); text-shadow: 0 0 6px var(--ivory), 0 0 3px var(--ivory) }
+.cartline { background: rgb(255 254 250 / .92); border-radius: var(--r-m); width: max-content; max-width: 100%; margin-bottom: var(--s1); padding: var(--s1) var(--s2) }
+
+@media (min-width: 761px) and (max-width: 1180px) { .genie-stage:not(.small) { width: 172px; height: 172px } }
+@media (min-width: 1181px) and (max-height: 820px) {
+  .genie-stage:not(.small) { width: 168px; height: 168px }
+  .welcome-hero { padding-bottom: var(--s4); gap: var(--s2) }
+}
+@media (max-width: 760px) {
+  .genie-stage:not(.small) { width: 140px; height: 140px }
+  .welcome-hero { padding: var(--s3) var(--s3) var(--s4) }
+  .welcome-hero h2 { font-size: var(--t-xl) }
+  .genie { grid-template-columns: minmax(0, 1fr) }
+  .hint { display: none }
+}
+.limitline { display: block; font-weight: 600 }

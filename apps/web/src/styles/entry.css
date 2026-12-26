@@ -1,0 +1,78 @@
+.brand { display: flex; align-items: center; gap: var(--s2); font-family: var(--serif); font-size: var(--t-l) }
+.auth { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100dvh }
+.auth-art { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s6); padding: var(--s6) var(--s7); background: var(--olive-deep); color: var(--ivory) }
+.headline { text-wrap: balance; font-family: var(--serif); font-size: var(--t-3xl); line-height: 1.08; max-width: 12ch; margin-bottom: var(--s3) }
+.table-setting { display: grid; grid-template-columns: 1fr 1.45fr 1fr; align-items: center; gap: var(--s3); max-width: 560px; width: 100%; margin: 0 auto }
+.table-setting .food { aspect-ratio: 1; border-radius: 50% }
+.table-setting .food.plate { background: none; overflow: visible; color: var(--olive) }
+.table-setting .food.plate svg { width: 46cqmin; height: 46cqmin; padding: 20cqmin }
+.auth-form { display: grid; place-items: center; padding: var(--s6) var(--s4) }
+.auth-form form { width: min(380px, 100%); display: grid; gap: var(--s4) }
+.swap { text-align: center; color: var(--muted) }
+
+.onboarding > header { display: flex; justify-content: space-between; align-items: center; padding: var(--s4) var(--s5) }
+.onboarding > main { max-width: 640px; margin: 0 auto; padding: var(--s4) var(--s4) var(--s7); display: grid; gap: var(--s5) }
+.onboarding form { display: grid; gap: var(--s5); padding: var(--s6) }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); font-size: var(--t-s); color: var(--muted) }
+.steps li span { display: block; height: 4px; border-radius: 4px; margin-bottom: var(--s2); background: var(--line); box-shadow: var(--well) }
+.steps li.done span { background: var(--olive) } .steps li[aria-current] { color: var(--graphite); font-weight: 600 } .steps li[aria-current] span { background: var(--brass) }
+.actions { display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap }
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; grid-template-rows: auto 1fr }
+  .auth-art { padding: var(--s4) var(--s4) var(--s5); gap: var(--s3) }
+  .auth-form { place-items: start center }
+  .auth-art .table-setting, .auth-art > div:last-child p:last-child { display: none }
+  .headline { font-size: 1.6rem; max-width: none; margin: 0 }
+  .onboarding form { padding: var(--s5) var(--s4) }
+}
+
+/* V5 part 10: both halves finished */
+.auth-art { background: linear-gradient(180deg, rgb(13 36 27 / .72), rgb(13 36 27 / .12) 34%, rgb(13 36 27 / .2) 58%, rgb(13 36 27 / .86)), var(--art, none) center / cover, var(--olive-deep) }
+.auth-art .headline { color: #fffefa }
+.auth .table-setting { visibility: hidden }
+.auth-form { background: linear-gradient(rgb(245 241 232 / .8), rgb(245 241 232 / .8)), url("/images/backgrounds/onboarding.webp") center / cover, var(--ivory) }
+.auth-form .auth-card { width: min(430px, 100%); padding: var(--s6); background: rgb(255 254 250 / .94); border: 1px solid rgb(181 138 85 / .6); border-top: 4px solid var(--brass); border-radius: var(--r-l); box-shadow: 0 30px 60px -30px rgb(23 59 46 / .55) }
+.auth-card h1 { text-align: center }
+.auth-mascot { justify-self: center; object-fit: contain; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 228 160 / .7), rgb(95 154 134 / .25) 65%, transparent) }
+.auth-sub { text-align: center; color: var(--muted) }
+.ornament { display: flex; align-items: center; gap: var(--s3) }
+.ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--brass)) }
+.ornament::after { transform: scaleX(-1) }
+.ornament i { width: 8px; height: 8px; rotate: 45deg; background: var(--brass) }
+.onboarding form { background: rgb(255 254 250 / .94); border-color: rgb(181 138 85 / .5); border-top: 4px solid var(--brass) }
+.steps { grid-template-columns: repeat(5, 1fr) }
+@media (max-width: 860px) {
+  .auth .table-setting { display: none }
+  .auth-art { min-height: 190px; justify-content: space-between }
+  .auth-form .auth-card { padding: var(--s5) var(--s4) }
+  .auth-mascot { width: 80px; height: 80px }
+}
+.onboarding { min-height: 100dvh }
+
+/* Login: three round plates, headline bottom left, a very large tilted Genie behind them, plain form. */
+.auth .auth-art.feast-art { position: relative; isolation: isolate; overflow: hidden; justify-content: space-between; gap: var(--s5); padding: var(--s6) var(--s7); background: var(--olive-deep) }
+.feast-art > :not(.genie-backdrop) { position: relative; z-index: 1 }
+.genie-backdrop { position: absolute; z-index: 0; top: -6%; right: -30%; width: 125%; max-width: none; aspect-ratio: 1; object-fit: contain; rotate: 14deg; opacity: 1; filter: saturate(1.2) contrast(1.08) drop-shadow(0 24px 36px rgb(0 0 0 / .55)); pointer-events: none; user-select: none }
+.feast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; max-width: 720px; margin: auto auto clamp(0px, 4dvh, 48px) }
+.feast .frame { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; border-radius: 50%; border: clamp(5px, .8vw, 13px) solid #fffefa; outline: 2px solid var(--brass); box-shadow: 0 28px 40px -20px rgb(0 0 0 / .65); background: #fffefa }
+.feast .food { position: absolute; inset: 0; display: block; width: 100%; height: 100%; aspect-ratio: auto; overflow: visible; border-radius: 0 }
+/* Zoomed on the dish, which also keeps the generator's corner mark out of the circle. */
+.feast .food img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.22); transform-origin: 45% 50% }
+.feast .food.plate { display: grid; place-items: center; color: var(--olive) }
+.feast .food.plate svg { width: 46%; height: 46% }
+.feast-art .headline { font-size: clamp(2.2rem, 4.4vw, 4rem); max-width: 11ch; margin: 0; text-shadow: 0 2px 18px rgb(13 36 27 / .9) }
+.auth .auth-form.plain { background: var(--ivory) }
+.auth-form.plain .auth-card { width: min(475px, 100%); padding: 0; background: none; border: 0; box-shadow: none }
+.auth-form.plain h1 { text-align: left }
+@media (max-width: 860px) {
+  .auth .auth-art.feast-art { min-height: 0; gap: var(--s3); padding: var(--s3) var(--s4) var(--s4) }
+  .genie-backdrop { top: -30%; right: -18%; width: 80% }
+  .feast { max-width: 360px; gap: var(--s2) }
+  .auth .auth-art.feast-art .headline { display: block; font-size: 1.35rem; max-width: none; text-align: center }
+  .auth-form.plain { padding-top: var(--s5) }
+}
+/* Short laptop screens: smaller plates and headline, so the Genie's face stays clear above them. */
+@media (min-width: 861px) and (max-height: 800px) {
+  .feast { max-width: 560px; margin-bottom: 0 }
+  .feast-art .headline { font-size: 2.8rem }
+}

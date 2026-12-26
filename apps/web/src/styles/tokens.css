@@ -1,0 +1,15 @@
+:root {
+  --ivory: #f5f1e8; --graphite: #252923; --olive: #405644; --olive-deep: #2f4133; --brass: #b58a55; --brass-ink: #7a592f;
+  --sage: #dfe6da; --cream: #fffefa; --muted: #5d6258; --danger: #8c2a1c; --danger-bg: #f7e7e1; --ok: #2f5d3a; --meat: #8e3b28;
+  --line: rgb(37 41 35 / .12); --line-strong: rgb(37 41 35 / .26);
+  --serif: Fraunces, Georgia, serif; --sans: Inter, system-ui, sans-serif;
+  --t-xs: .75rem; --t-s: .8125rem; --t-m: .9375rem; --t-l: 1.1875rem; --t-xl: 1.5rem; --t-2xl: 2.125rem; --t-3xl: clamp(2.25rem, 4vw, 3.5rem);
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
+  --r-s: 4px; --r-m: 8px; --r-l: 14px;
+  --lift: inset 0 1px 0 #fff, 0 1px 2px rgb(37 41 35 / .06), 0 6px 18px -10px rgb(47 65 51 / .28);
+  --lift-hover: inset 0 1px 0 #fff, 0 2px 4px rgb(37 41 35 / .07), 0 14px 28px -14px rgb(47 65 51 / .38);
+  --well: inset 0 1px 3px rgb(37 41 35 / .12);
+  --ease: 170ms cubic-bezier(.2, .6, .2, 1);
+  font: var(--t-m)/1.55 var(--sans); color: var(--graphite); background: var(--ivory);
+}
+/* Breakpoints: 1180px (cart becomes a drawer), 760px (bottom navigation). */

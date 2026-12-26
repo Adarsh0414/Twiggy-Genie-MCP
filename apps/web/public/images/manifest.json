@@ -1,0 +1,383 @@
+{
+ "note": "Written by scripts/register_images.py.",
+ "images": [
+  {
+   "key": "mysore-masala-dosa",
+   "path": "/images/dishes/mysore-masala-dosa.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "masala-dosa",
+   "path": "/images/dishes/masala-dosa.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "chettinad-chicken",
+   "path": "/images/dishes/chettinad-chicken.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "rava-upma",
+   "path": "/images/dishes/rava-upma.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "idli-sambar",
+   "path": "/images/dishes/idli-sambar.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "medu-vada",
+   "path": "/images/dishes/medu-vada.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "lemon-rice",
+   "path": "/images/dishes/lemon-rice.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "veg-manchurian",
+   "path": "/images/dishes/veg-manchurian.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "kung-pao-chicken",
+   "path": "/images/dishes/kung-pao-chicken.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "chilli-paneer",
+   "path": "/images/dishes/chilli-paneer.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "schezwan-fried-rice",
+   "path": "/images/dishes/schezwan-fried-rice.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "egg-fried-rice",
+   "path": "/images/dishes/egg-fried-rice.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "veg-hakka-noodles",
+   "path": "/images/dishes/veg-hakka-noodles.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "paneer-biryani",
+   "path": "/images/dishes/paneer-biryani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "egg-biryani",
+   "path": "/images/dishes/egg-biryani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "veg-dum-biryani",
+   "path": "/images/dishes/veg-dum-biryani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "mutton-biryani",
+   "path": "/images/dishes/mutton-biryani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "hyderabadi-chicken-biryani",
+   "path": "/images/dishes/hyderabadi-chicken-biryani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "pav-bhaji",
+   "path": "/images/dishes/pav-bhaji.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "vada-pav",
+   "path": "/images/dishes/vada-pav.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "pani-puri",
+   "path": "/images/dishes/pani-puri.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "dabeli",
+   "path": "/images/dishes/dabeli.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "bhel-puri",
+   "path": "/images/dishes/bhel-puri.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "chicken-kathi-roll",
+   "path": "/images/dishes/chicken-kathi-roll.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "sprouts-chaat",
+   "path": "/images/dishes/sprouts-chaat.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "paneer-tikka-salad",
+   "path": "/images/dishes/paneer-tikka-salad.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "millet-khichdi",
+   "path": "/images/dishes/millet-khichdi.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "grilled-chicken-bowl",
+   "path": "/images/dishes/grilled-chicken-bowl.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "quinoa-salad",
+   "path": "/images/dishes/quinoa-salad.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "rasmalai",
+   "path": "/images/dishes/rasmalai.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "fruit-custard",
+   "path": "/images/dishes/fruit-custard.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "peanut-chikki",
+   "path": "/images/dishes/peanut-chikki.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "gulab-jamun",
+   "path": "/images/dishes/gulab-jamun.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "chocolate-brownie",
+   "path": "/images/dishes/chocolate-brownie.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "jeera-rice",
+   "path": "/images/dishes/jeera-rice.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "chole-bhature",
+   "path": "/images/dishes/chole-bhature.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "dal-makhani",
+   "path": "/images/dishes/dal-makhani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "aloo-paratha",
+   "path": "/images/dishes/aloo-paratha.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "rogan-josh",
+   "path": "/images/dishes/rogan-josh.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "butter-chicken",
+   "path": "/images/dishes/butter-chicken.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "paneer-butter-masala",
+   "path": "/images/dishes/paneer-butter-masala.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "kadai-paneer",
+   "path": "/images/dishes/kadai-paneer.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "veg-thali-coastal",
+   "path": "/images/dishes/veg-thali-coastal.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "fish-fry",
+   "path": "/images/dishes/fish-fry.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "crab-masala",
+   "path": "/images/dishes/crab-masala.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "prawn-curry",
+   "path": "/images/dishes/prawn-curry.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "biryani",
+   "path": "/images/restaurants/cuisine-biryani.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "chinese",
+   "path": "/images/restaurants/cuisine-chinese.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "desserts",
+   "path": "/images/restaurants/cuisine-desserts.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "healthy",
+   "path": "/images/restaurants/cuisine-healthy.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "north-indian",
+   "path": "/images/restaurants/cuisine-north-indian.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "seafood",
+   "path": "/images/restaurants/cuisine-seafood.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "south-indian",
+   "path": "/images/restaurants/cuisine-south-indian.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  },
+  {
+   "key": "street-food",
+   "path": "/images/restaurants/cuisine-street-food.webp",
+   "author": "Adarsh Kumar Singh, generated with Google Gemini",
+   "license": "AI-generated; Google claims no ownership (Gemini API terms)",
+   "source_url": "https://ai.google.dev/gemini-api/terms"
+  }
+ ]
+}

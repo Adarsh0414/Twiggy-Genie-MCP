@@ -1,0 +1,147 @@
+.meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--t-s); color: var(--muted) }
+.meta > span { display: inline-flex; align-items: center; gap: var(--s1) }
+.dietmark { display: inline-block; flex: none; width: 13px; height: 13px; margin-right: 6px; border: 1.5px solid var(--ok); border-radius: 2px; position: relative; top: 1px }
+.dietmark::after { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--ok) }
+.dietmark.nonveg { border-color: var(--meat) } .dietmark.nonveg::after { background: var(--meat); border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%) }
+.dietmark.egg { border-color: var(--brass-ink) } .dietmark.egg::after { background: var(--brass) }
+.spice { display: inline-flex; gap: 2px } .spice i { width: 4px; height: 10px; border-radius: 2px; background: #ddd7c9 } .spice i.on { background: var(--meat) }
+
+.dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: var(--s4) }
+.dish, .place > a { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-m); box-shadow: var(--lift); overflow: hidden; transition: box-shadow var(--ease), transform var(--ease) }
+.dish:hover, .place > a:hover { box-shadow: var(--lift-hover); transform: translateY(-2px) }
+.dish { display: flex; flex-direction: column }
+.dish > .food { border-radius: 0; aspect-ratio: 16 / 10 }
+.dish-body { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3) var(--s4) var(--s4); flex: 1 }
+.dish h3 { font-size: 1.0625rem }
+.dish-from { font-size: var(--t-s); align-self: flex-start; padding: 3px 0 }
+.dish-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: var(--s3) }
+.price { font-size: var(--t-l); font-weight: 600; font-variant-numeric: tabular-nums }
+.unavailable { font-size: var(--t-s); color: var(--danger) }
+.closed .food { filter: grayscale(1); opacity: .6 }
+
+.filters { display: grid; gap: var(--s3) }
+.search { position: relative } .search svg { position: absolute; left: 14px; top: 13px; color: var(--muted) } .search input { padding-left: 42px !important }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) }
+.filter-row select { width: auto !important; min-height: 38px !important; font-size: var(--t-s) !important }
+section > h2 { font-size: var(--t-l); margin-bottom: var(--s3) }
+.place > a { display: grid; height: 100%; color: inherit; text-decoration: none }
+.place > a > div { display: grid; gap: var(--s1); align-content: start; justify-items: start; min-width: 0 }
+.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--s3) }
+.places .place > a { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); padding: var(--s3) }
+.places .food { aspect-ratio: 1; width: 96px; height: 96px }
+.places h3 { font-size: 1.0625rem }
+.hours { font-size: var(--t-xs) }
+.featured-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s3) }
+.featured-grid .place > a { grid-template-rows: 1fr auto }
+.featured-grid .food { border-radius: 0; width: 100%; height: 100%; min-height: 150px; aspect-ratio: auto }
+.featured-grid .place > a > div { padding: var(--s4) }
+.featured-grid .place:first-child { grid-row: span 2 } .featured-grid .place:first-child h3 { font-size: var(--t-2xl) }
+.featured-grid .place:not(:first-child) > a { grid-template-rows: none; grid-template-columns: 110px minmax(0, 1fr) }
+.featured-grid .place:not(:first-child) .food { min-height: 100% }
+.more { justify-self: center; margin: var(--s4) auto 0; display: flex }
+.back { justify-self: start }
+.menu-hero { display: grid; grid-template-columns: minmax(180px, 2fr) 3fr; gap: var(--s5); align-items: center }
+.menu-hero .food { aspect-ratio: 16 / 9 } .menu-hero > div { display: grid; gap: var(--s2); justify-items: start }
+.note { padding: var(--s3) var(--s4); background: var(--sage); border-radius: var(--r-m); font-size: var(--t-s) }
+
+.chat { display: flex; flex-direction: column; min-height: 100dvh; min-width: 0 }
+.chat-head { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s4) var(--s6); background: var(--ivory); border-bottom: 1px solid var(--line) }
+.chat-head h1 { font-size: var(--t-xl) }
+.chat-scroll { flex: 1; padding: var(--s5) var(--s6) 0 }
+.welcome { display: grid; gap: var(--s3); max-width: 520px; padding: var(--s7) 0 var(--s5) }
+.welcome h2 { font-size: var(--t-2xl) } .welcome p { color: var(--muted) }
+.welcome ul { display: flex; flex-wrap: wrap; gap: var(--s2) }
+.welcome .btn { min-height: 44px; border-radius: 99px; font-weight: 400; text-align: left }
+.messages { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5) }
+.messages .you { justify-self: end; max-width: min(80%, 520px); padding: var(--s3) var(--s4); background: var(--sage); border-radius: var(--r-l) var(--r-l) var(--r-s) var(--r-l); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 1px 2px rgb(37 41 35 / .1); white-space: pre-wrap; overflow-wrap: anywhere }
+.genie { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: var(--s3) }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cream); box-shadow: var(--lift); color: var(--olive) }
+.avatar svg { width: 24px; height: 24px }
+.reply { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); justify-items: start; align-content: start }
+.reply > .dishes, .reply > .trace, .reply > .alert { width: 100% }
+.md { max-width: 66ch; overflow-wrap: anywhere }
+.md > * + * { margin-top: var(--s3) } .md ul { list-style: disc; padding-left: 1.2em } .md ol { list-style: decimal; padding-left: 1.4em }
+.md h1, .md h2, .md h3 { font-size: var(--t-l) } .md pre { overflow-x: auto }
+.trace { font-size: var(--t-s); border: 1px solid var(--line); border-radius: var(--r-m); background: rgb(255 255 255 / .45); max-width: 440px }
+.trace summary { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); cursor: pointer; color: var(--muted) }
+.trace .spinner { width: 13px; height: 13px }
+.trace li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s3); border-top: 1px solid var(--line) }
+.trace li > span:last-child { text-align: right } .trace li.failed > span:last-child { color: var(--danger) }
+.trace small { font-size: var(--t-xs) }
+.typing { display: flex; gap: 5px; padding: var(--s2) 0 }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); animation: pulse 1s ease-in-out infinite alternate }
+.typing i:nth-child(2) { animation-delay: .2s } .typing i:nth-child(3) { animation-delay: .4s }
+@keyframes pulse { to { opacity: .25 } }
+.chat-end { height: var(--s5); scroll-margin-bottom: 160px }
+.composer-wrap { position: sticky; bottom: 0; z-index: 3; padding: var(--s2) var(--s6) var(--s4); background: linear-gradient(transparent, var(--ivory) 18%) }
+.cartline { font-size: var(--t-xs); color: var(--muted); padding: 0 var(--s2) var(--s1) }
+.composer { display: flex; gap: var(--s2); align-items: end; padding: var(--s2); background: var(--cream); border: 1px solid var(--line-strong); border-radius: var(--r-l); box-shadow: var(--lift-hover) }
+.composer textarea { flex: 1; min-width: 0; resize: none; border: 0; box-shadow: none; field-sizing: content; max-height: 140px }
+.composer textarea:focus { box-shadow: 0 0 0 2px var(--sage) }
+.composer .btn { width: 48px; min-height: 44px; padding: 0 }
+
+@media (max-width: 1180px) { .composer-wrap { padding-bottom: 84px } }
+@media (max-width: 760px) {
+  .chat-head, .chat-scroll { padding-left: var(--s4); padding-right: var(--s4) }
+  .chat-head small { font-size: var(--t-xs) }
+  .composer-wrap { bottom: 62px; padding: var(--s2) var(--s3) var(--s2) }
+  .chat { min-height: calc(100dvh - 62px); padding-bottom: 62px }
+  .shell:has(.viewcart) .composer-wrap { bottom: 122px }
+  .genie { grid-template-columns: minmax(0, 1fr) } .avatar { display: none }
+  .cartline { display: none }
+  .featured-grid { grid-template-columns: minmax(0, 1fr) } .featured-grid .place:first-child { grid-row: auto }
+  .featured-grid .place:first-child .food { aspect-ratio: 16 / 9; height: auto }
+  .menu-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s3) }
+  .filters .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s1); scrollbar-width: thin }
+  .filters .chip span { white-space: nowrap }
+  .filter-row select { flex: 1 1 140px }
+}
+@media (max-width: 760px) {
+  .picks .dish { flex-direction: row }
+  .picks .dish > .food { width: 92px; flex: none; aspect-ratio: auto; align-self: stretch }
+  .picks .dish-body { padding: var(--s3); min-width: 0 }
+}
+
+/* Keep focused and scrolled-to controls clear of the sticky header, composer and bottom bars. */
+html:has(.chat) { scroll-padding: 96px 0 150px }
+.dialog-body:has(.confirm), dialog:has(.confirm) { scroll-padding-bottom: 80px }
+@media (max-width: 1180px) { html:has(.viewcart) { scroll-padding-bottom: 90px } html:has(.chat) { scroll-padding-bottom: 190px } }
+@media (max-width: 760px) { html:has(.side) { scroll-padding-bottom: 80px } html:has(.viewcart) { scroll-padding-bottom: 140px } html:has(.chat) { scroll-padding-bottom: 170px } html:has(.chat):has(.viewcart) { scroll-padding-bottom: 230px } }
+
+.chat-head .btn { flex: none; white-space: nowrap }
+.typing { min-height: 34px; align-items: center; padding: 0 }
+.nowrap { white-space: nowrap }
+/* The featured layout depends on the room beside the cart, not on the window. */
+section:has(> .featured-grid) { container-type: inline-size }
+@container (max-width: 780px) {
+  .featured-grid { grid-template-columns: minmax(0, 1fr) }
+  .featured-grid .place:first-child { grid-row: auto }
+  .featured-grid .place:first-child .food { aspect-ratio: auto; height: 180px; min-height: 0 }
+}
+dialog .actions > .btn { flex: 1 1 auto }
+
+.mobile-filters { display: none; justify-self: start; }
+@media (max-width: 700px) { .desktop-filters { display: none; } .mobile-filters { display: inline-flex; } }
+
+.genie-mascot { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome .genie-mascot { animation: genie-float 3s ease-in-out infinite; }
+  .genie-mascot.thinking { animation: genie-float 1s ease-in-out infinite; }
+  .genie-mascot.success { animation: genie-float .6s ease-in-out 3; }
+}
+@keyframes genie-float { 50% { transform: translateY(-4px); } }
+
+.craving summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.craving[open] { display: grid; gap: var(--s3); }
+.craving label { display: grid; gap: var(--s2); }
+.craving select, .craving .btn { min-height: 44px; }
+.genie-mascot { object-fit: contain; }
+
+/* V5 part 3: glass on floating surfaces only, solid where blur is unsupported */
+dialog .bill > header h2 { display: none }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chat-head, .composer { background: rgb(255 254 250 / .78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: rgb(181 138 85 / .35) }
+}
+@media (prefers-reduced-transparency: reduce) { .chat-head, .composer { background: var(--cream); -webkit-backdrop-filter: none; backdrop-filter: none } }
+
+.welcome { background: rgb(255 254 250 / .86); border: 1px solid rgb(181 138 85 / .35); border-radius: var(--r-l); padding: var(--s5) }

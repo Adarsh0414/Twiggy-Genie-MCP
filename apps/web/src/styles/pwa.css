@@ -1,0 +1,41 @@
+.pwa-status { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: 50%; translate: -50% 0; z-index: 19; width: max-content; max-width: calc(100vw - 24px) }
+.pwa-status p { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 6px; padding: 8px 14px; border-radius: 999px; background: #144a38; color: #f5f1e8; font-size: .85rem; box-shadow: 0 8px 20px -10px rgb(0 0 0 / .5) }
+
+.installbtn { flex: none; white-space: nowrap; border-color: #bf9b5a }
+.installed { flex: none; font-size: .8rem; color: #144a38; border: 1px solid #bf9b5a; border-radius: 999px; padding: 6px 12px }
+
+.genie-fab { position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5 }
+.genie-fab button { display: grid; place-items: center; width: 48px; height: 48px; padding: 2px; border-radius: 50%; border: 1.5px solid #bf9b5a; background: radial-gradient(circle at 50% 40%, #3d7a65, #144a38 75%); box-shadow: 0 8px 18px -8px rgb(0 0 0 / .55); cursor: pointer; transition: transform .15s }
+.genie-fab button:hover { transform: translateY(-2px) }
+.genie-fab button:active { transform: scale(.95) }
+.genie-fab img { width: 100%; height: 100%; object-fit: contain }
+.genie-fab p { position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; margin: 0; width: max-content; max-width: min(240px, calc(100vw - 100px)); padding: 6px 11px; border-radius: 16px; border: 1px solid rgb(181 138 85 / .4); background: rgb(255 254 250 / .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 6px 16px -10px rgb(0 0 0 / .4); color: #1f2a24; font-size: 11.5px; line-height: 1.4; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s }
+.genie-fab p.shown { opacity: 1; visibility: visible }
+/* Stay clear of the cart rail, the cart bar, the bottom navigation and the chat composer. */
+.shell:not(.no-rail) .genie-fab { right: 356px }
+.shell:has(.viewcart) .genie-fab { bottom: calc(76px + env(safe-area-inset-bottom)) }
+.shell:has(.chat) .genie-fab { bottom: calc(140px + env(safe-area-inset-bottom)) }
+.shell:not(:has(.chat)) > main::after { content: ''; display: block; height: 72px }
+@media (max-width: 1180px) { .shell:has(.chat) .genie-fab { bottom: calc(200px + env(safe-area-inset-bottom)) } }
+@media (max-width: 760px) {
+  .genie-fab { right: 12px; bottom: calc(72px + env(safe-area-inset-bottom)) }
+  .genie-fab button { width: 44px; height: 44px }
+  .shell:not(.no-rail) .genie-fab { right: 12px }
+  .shell:has(.viewcart) .genie-fab { bottom: calc(132px + env(safe-area-inset-bottom)) }
+  .shell:has(.chat) .genie-fab { bottom: calc(190px + env(safe-area-inset-bottom)) }
+  .shell:has(.chat):has(.viewcart) .genie-fab { bottom: calc(250px + env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion: reduce) { .genie-fab button, .genie-fab p { transition: none } .genie-fab button:hover, .genie-fab button:active { transform: none } }
+
+/* Focused or scrolled-to controls stop above the shortcut, so it never sits on top of them. */
+.shell:has(.chat) .chat-scroll::after { content: ''; display: block; height: 72px }
+html:has(.genie-fab) { scroll-padding-bottom: 80px }
+html:has(.genie-fab):has(.viewcart) { scroll-padding-bottom: 140px }
+html:has(.genie-fab):has(.chat) { scroll-padding-bottom: 204px }
+@media (max-width: 1180px) { html:has(.genie-fab):has(.chat) { scroll-padding-bottom: 264px } }
+@media (max-width: 760px) {
+  html:has(.genie-fab) { scroll-padding-bottom: 128px }
+  html:has(.genie-fab):has(.viewcart) { scroll-padding-bottom: 188px }
+  html:has(.genie-fab):has(.chat) { scroll-padding-bottom: 246px }
+  html:has(.genie-fab):has(.chat):has(.viewcart) { scroll-padding-bottom: 306px }
+}

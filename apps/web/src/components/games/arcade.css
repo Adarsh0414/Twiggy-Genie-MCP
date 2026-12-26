@@ -1,0 +1,29 @@
+.arcade { container-type: inline-size }
+.arcade-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) }
+.arcade-card { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--s3); padding: var(--s3); background: var(--cream); border: 1px solid rgb(181 138 85 / .45); border-radius: var(--r-l); box-shadow: var(--lift); transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease) }
+.arcade-card .art { display: block; width: 100%; aspect-ratio: 5 / 3; border-radius: var(--r-m); background: linear-gradient(var(--ivory), var(--sage)) }
+.arcade-card > div { display: grid; gap: var(--s1); align-content: start; justify-items: start; height: 100% }
+.arcade-card p { font-size: var(--t-s); line-height: 1.45 }
+.arcade-card .btn { min-height: 44px; min-width: 112px; margin-top: auto }
+.arcade-card .btn:active { transform: translateY(2px) }
+.arcade-card .btn::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-l) } /* the whole card is the Play target */
+.arcade-card:hover { transform: translateY(-2px); box-shadow: var(--lift-hover) }
+.arcade-card:active { transform: none; box-shadow: var(--well) }
+.arcade-card:focus-within { border-color: var(--brass-ink); box-shadow: 0 0 0 3px rgb(181 138 85 / .45) }
+.arcade-card.on { border: 2px solid var(--olive); padding: calc(var(--s3) - 1px); background: linear-gradient(#fff6e2, #f0ddb6) }
+.arcade-card.on small { color: var(--graphite) }
+@container (min-width: 440px) {
+  .arcade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .arcade-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch }
+}
+@container (min-width: 720px) { .arcade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+
+.play { justify-self: center; width: min(100%, 560px); justify-items: center; text-align: center; scroll-margin: var(--s4) 0; border: 2px solid var(--brass) }
+.play-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); width: 100%; text-align: left }
+.play-head h2:focus:not(:focus-visible) { outline: 0 }
+.play .btn { min-height: 44px; min-width: 44px }
+.play .snake > [role=status], .play .memory > [role=status] { min-width: 180px; padding: var(--s1) var(--s4); font-weight: 600; background: var(--sage); border: 1px solid var(--line); border-radius: 99px }
+.play .snake > .btn, .play .memory > .btn { min-width: 160px }
+.play .snake > p:not([role]) { display: flex; gap: var(--s2) }
+.play .snake > p:not([role]) .btn { min-width: 80px; min-height: 48px; font-size: var(--t-l); touch-action: manipulation }
+@media (prefers-reduced-motion: reduce) { .arcade-card { transition: none } .arcade-card:hover { transform: none } }

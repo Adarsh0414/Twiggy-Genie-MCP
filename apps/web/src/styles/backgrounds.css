@@ -1,0 +1,8 @@
+/* Written by scripts/register_images.py. */
+body[data-page="login"] .auth-art { --art: url("/images/backgrounds/login.webp"); }
+body[data-page="signup"] .auth-art { --art: url("/images/backgrounds/signup.webp"); }
+.onboarding { background: linear-gradient(rgb(255 250 240 / .6), rgb(255 250 240 / .6)), url("/images/backgrounds/onboarding.webp") center / cover fixed, var(--ivory); }
+body[data-page="browse"] .page { background: linear-gradient(rgb(255 250 240 / .45), rgb(255 250 240 / .45)), url("/images/backgrounds/browse.webp") center / cover fixed, var(--ivory); }
+.orders-hero { background: linear-gradient(90deg, rgb(23 59 46 / .82), rgb(23 59 46 / .5) 45%, rgb(23 59 46 / .05)), url("/images/backgrounds/orders.webp") center / cover, var(--olive-deep); }
+
+body[data-page="profile"] main { background: linear-gradient(rgb(255 250 240 / .45), rgb(255 250 240 / .45)), url("/images/backgrounds/profile.webp") center / cover fixed, var(--ivory); }

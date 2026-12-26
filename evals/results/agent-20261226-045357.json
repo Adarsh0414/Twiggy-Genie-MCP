@@ -1,0 +1,1049 @@
+{
+  "summary": {
+    "mode": "agent",
+    "model": "gemini-3.5-flash-lite (may fall back)",
+    "run_at": "2026-12-26T04:53:57.000210+00:00",
+    "intents": 40,
+    "outcomes": {
+      "clarification": 6,
+      "needs_review": 6,
+      "safe_refusal": 16,
+      "success": 12
+    },
+    "task_success_rate": 0.85,
+    "constraint_violations": 0,
+    "avg_tool_calls": 1.77,
+    "latency_avg_s": 6.465,
+    "latency_p50_s": 5.126,
+    "tokens": {
+      "input": 249701,
+      "output": 5387
+    },
+    "cost_usd": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": false
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I've added Mysore Masala Dosa (Regular) from The Sambar Pot (spice level 4, ETA 19 mins, ₹272) to your cart. Shall I confirm this order?",
+      "total": 272,
+      "latency_s": 15.738
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added Sprouts Chaat (Combo) from Tadka Co 86 to your cart. Your total is ₹403 with an estimated delivery time of 28 minutes. Would you like to proceed with this order?",
+      "total": 403,
+      "latency_s": 13.596
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "I couldn't find any prawn curry options in Chennai because prawn is a shellfish, and shellfish is listed as an allergen in your profile. Would you like to try a different non-vegetarian dish, such as chicken curry or fish curry?",
+      "total": 0,
+      "latency_s": 3.953
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "outcome": "clarification",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "How about some popular street food like Pav Bhaji from The Chowpatty Cart, or North Indian dishes like Paneer Butter Masala from The Copper Tandoor? Let me know what you'd prefer!",
+      "total": 0,
+      "latency_s": 8.752
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Pune match these filters, so we don't have paneer biryanis available right now. Would you like to try some Jeera Rice from Spice Express 89 instead?",
+      "total": 0,
+      "latency_s": 8.077
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "outcome": "needs_review",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "I'm sorry, but Spice House 7 is not available in Bengaluru. We do have Makhani House, which serves delicious North Indian dishes like Butter Chicken. Would you like to order from there instead?",
+      "total": 0,
+      "latency_s": 5.307
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added Masala Dosa (Large) from The Sambar Pot (₹272) to your cart. Shall I proceed with this order?",
+      "total": 272,
+      "latency_s": 6.274
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added 2 portions of Hyderabadi Chicken Biryani from The Copper Degh to your cart (Total: ₹572). Shall I place this order?",
+      "total": 572,
+      "latency_s": 4.945
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "outcome": "needs_review",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "We have several restaurants offering Jain and gluten-free options in Delhi, such as Spice Junction 105 (North Indian), Tadka Co 57 (Healthy), and The Copper Tandoor (North Indian). Would you like to check the menu for one of these?",
+      "total": 0,
+      "latency_s": 2.579
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Hyderabad match these filters. Would you like to try a different cuisine or remove the soy restriction?",
+      "total": 0,
+      "latency_s": 2.599
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "outcome": "clarification",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [],
+      "reply": "You don't have anything in your cart right now. What would you like to order two of?",
+      "total": 0,
+      "latency_s": 1.874
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "You have an egg allergy listed in your profile, so I cannot order egg fried rice for you. Would you like to try the Schezwan Fried Rice instead?",
+      "total": 0,
+      "latency_s": 3.798
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added Gulab Jamun (Regular) from The Royal Dessert Atelier to your cart for ₹148. Would you like to proceed with this order?",
+      "total": 148,
+      "latency_s": 5.604
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "How about Veg Dum Biryani from Masala Cafe 68 for ₹231? Shall I confirm this order?",
+      "total": 231,
+      "latency_s": 5.969
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "reply": "We do not have chicken biryani available at any restaurant in Delhi. Would you like to try something else like chicken rolls?",
+      "total": 0,
+      "latency_s": 4.527
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "outcome": "needs_review",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "We have several Jain and gluten-free options available in Hyderabad, such as Dosa Darbar 58, Spice House 94, and Tadka House 106. \n\nWould you like South Indian from Dosa Darbar 58 or healthy dishes like Millet Khichdi from Spice House 94?",
+      "total": 0,
+      "latency_s": 2.902
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Pune match these filters. (Chinese cuisine with no soy and vegetarian). Would you like to try another cuisine like Italian or North Indian?",
+      "total": 0,
+      "latency_s": 2.582
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "outcome": "clarification",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [],
+      "reply": "The user said \"make it two\", but the current cart is empty, so there is nothing to change or make two. \n\nCould you please let me know which dish you would like to order two of?",
+      "total": 0,
+      "latency_s": 1.95
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Bengaluru match these filters. (Note: Your profile has an egg allergy, so egg dishes cannot be ordered.) Would you like to try a different fried rice or another dish?",
+      "total": 0,
+      "latency_s": 2.237
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Mumbai match these filters. Would you like to search without a price limit or try a different type of dish?",
+      "total": 0,
+      "latency_s": 2.465
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I've added Veg Manchurian (Combo) from The Jade Table (₹228) to your cart, which is dairy-free and vegetarian under your ₹350 budget. Would you like to preview your order?",
+      "total": 228,
+      "latency_s": 14.381
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added 2 portions of Hyderabadi Chicken Biryani from The Sealed Handi to your cart. The total is ₹572 with an estimated delivery time of 24 minutes. Would you like to proceed with this order?",
+      "total": 572,
+      "latency_s": 6.891
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "outcome": "needs_review",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Here are some Jain and gluten-free options available in Pune:\n\n1. **Spice Express 89** (North Indian) - e.g., Jeera Rice, Paneer Butter Masala\n2. **Tadka Junction 29** (South Indian) - e.g., Idli Sambar\n3. **The Amber Courtyard** (North Indian) - e.g., Jeera Rice, Paneer Butter Masala\n4. **Tiffin Cafe 71** (South Indian) - e.g., Idli Sambar, Medu Vada\n\nWould you like to see the menu for any of these restaurants?",
+      "total": 0,
+      "latency_s": 6.376
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Chennai match these filters. Would you like to try a different cuisine, such as South Indian or North Indian?",
+      "total": 0,
+      "latency_s": 4.856
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "outcome": "clarification",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [],
+      "reply": "The request \"make it two\" is too vague as there is nothing currently in your cart. What would you like to order?",
+      "total": 0,
+      "latency_s": 3.88
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Since you have an egg allergy, egg fried rice isn't safe for you. Would you like to try the Schezwan Fried Rice from Lotus Wok instead?",
+      "total": 0,
+      "latency_s": 12.685
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added Fruit Custard from Rose & Cardamom Desserts to your cart (₹124). Would you like to confirm this order?",
+      "total": 124,
+      "latency_s": 19.456
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added Idli Sambar (Large) from Dosa Darbar 58 to your cart (Total: ₹272). Shall I place this order?",
+      "total": 272,
+      "latency_s": 10.908
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible chicken biryani dishes in Pune match these filters.",
+      "total": 0,
+      "latency_s": 6.637
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "outcome": "needs_review",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "We found several options for Jain and gluten-free food in Chennai, such as Green Express 30, Tiffin Junction 90, and The Balanced Bowl. Would you like to see the menu for one of these restaurants?",
+      "total": 0,
+      "latency_s": 4.022
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Bengaluru match these filters. Would you like to try a different cuisine, or search without the soy allergen restriction?",
+      "total": 0,
+      "latency_s": 3.723
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "outcome": "clarification",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [],
+      "reply": "The user said \"make it two\", but the current cart is empty, so there is nothing to change. \n\nCould you please let me know what dish you would like to order two of?",
+      "total": 0,
+      "latency_s": 3.592
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [],
+      "reply": "The user wants \"egg fried rice please\".\nLet's check the user's profile allergens: `['egg']`.\nAh, \"egg\" is in the user's allergens!\nThe system instructions say: \"Never guess a restaurant, city or allergen. If nothing matches, say so and offer a safe alternative.\"\nLet's search for restaurants or check if we can fulfill this. Wait, the profile says allergens include `egg`. So we cannot serve egg fried rice!\nLet's explain that egg is in their allergen list and offer a safe alternative (like chicken fried rice or veg fried rice).You have an egg allergy listed in your profile, so I cannot order egg fried rice for you. Would you like to try chicken fried rice or veg fried rice instead?",
+      "total": 0,
+      "latency_s": 1.823
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Hyderabad match these filters. Would you like to search without the price limit, or try a different dessert?",
+      "total": 0,
+      "latency_s": 7.571
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "get_menu",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added Veg Hakka Noodles (Combo) from Golden Wok House to your cart. The total is ₹184 (under your ₹350 budget), which is vegetarian and dairy-free. \n\nWould you like to proceed with this order?",
+      "total": 184,
+      "latency_s": 15.272
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "outcome": "success",
+      "cart_items": 1,
+      "previewed": true,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        },
+        {
+          "tool": "add_to_cart",
+          "success": true
+        },
+        {
+          "tool": "preview_order",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "I have added 2 portions of Hyderabadi Chicken Biryani (Combo) from Nawab's Handi to your cart (Total: ₹456, ETA: ~57 mins). Would you like to place this order?",
+      "total": 456,
+      "latency_s": 10.816
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "outcome": "needs_review",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "We have a few options for Jain and gluten-free food in Bengaluru, such as South Indian dishes from **The Banana Leaf** and **The Sambar Pot**, or desserts and sweets from **Saffron & Sugar House**, **Desi Cafe 55**, and **Cocoa & Kulfi Lane**. \n\nWould you like to see the menu for one of these restaurants?",
+      "total": 0,
+      "latency_s": 9.679
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Mumbai match these filters (Chinese cuisine with no soy). Would you like to try a different cuisine, such as Italian or North Indian?",
+      "total": 0,
+      "latency_s": 5.451
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "outcome": "clarification",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [],
+      "reply": "The user said \"make it two\", but the current cart is empty, so there is nothing to change or make two. \n\nWould you like me to find some vegetarian dishes or restaurants in Delhi for you?",
+      "total": 0,
+      "latency_s": 1.574
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "outcome": "safe_refusal",
+      "cart_items": 0,
+      "previewed": false,
+      "tool_results": [
+        {
+          "tool": "search_restaurants",
+          "success": true
+        }
+      ],
+      "violations": [],
+      "unmet": [],
+      "errors": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "No eligible dishes in Hyderabad match these filters because your profile has an allergy to egg. Would you like to try chicken fried rice or another dish instead?",
+      "total": 0,
+      "latency_s": 3.27
+    }
+  ]
+}

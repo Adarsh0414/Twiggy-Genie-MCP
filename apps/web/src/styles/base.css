@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box }
+html { overscroll-behavior-y: none; }
+body { margin: 0; background: var(--ivory) }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.18; margin: 0; letter-spacing: -.005em }
+h1 { font-size: var(--t-2xl) } h2 { font-size: var(--t-xl) } h3 { font-size: var(--t-l) }
+p { margin: 0 } ul, ol { list-style: none; margin: 0; padding: 0 }
+a { color: var(--olive); text-underline-offset: 3px }
+small { display: block; color: var(--muted); font-size: var(--t-s) }
+:focus-visible { outline: 2px solid var(--brass-ink); outline-offset: 2px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 40px; padding: 0 var(--s4); font: 500 var(--t-m) var(--sans); color: var(--graphite); background: linear-gradient(#fffefa, #f7f4ec); border: 1px solid var(--line-strong); border-radius: var(--r-m); box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgb(37 41 35 / .1); cursor: pointer; text-decoration: none; transition: transform var(--ease), box-shadow var(--ease), background var(--ease) }
+.btn:hover { background: var(--cream) }
+.btn:active { transform: translateY(2px); box-shadow: var(--well) }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none }
+.btn.primary { color: #fffefa; background: linear-gradient(#476049, var(--olive)); border-color: var(--olive-deep); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 2px 0 var(--olive-deep) }
+.btn.primary:hover { background: var(--olive-deep) }
+.btn.primary:active { box-shadow: inset 0 2px 5px rgb(0 0 0 / .35) }
+.btn.ghost { background: none; border-color: transparent; box-shadow: none }
+.btn.ghost:hover { background: var(--sage) }
+.btn.wide { width: 100%; min-height: 46px }
+.btn.danger { color: var(--danger) }
+button.icon { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer }
+button.icon:hover { background: rgb(37 41 35 / .07) }
+
+.field { display: grid; gap: var(--s1) }
+.field > label, legend { font-weight: 600; font-size: var(--t-s) }
+input:not([type=checkbox], [type=radio]), select, textarea { width: 100%; min-height: 44px; padding: var(--s2) var(--s3); font: 400 1rem var(--sans); color: inherit; background: var(--cream); border: 1px solid var(--line-strong); border-radius: var(--r-m); box-shadow: var(--well); transition: border-color var(--ease), box-shadow var(--ease) }
+input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shadow: var(--well), 0 0 0 3px var(--sage); outline: 2px solid var(--brass-ink); outline-offset: 1px }
+textarea { resize: vertical }
+.affix { position: relative } .affix input { padding-right: 3rem !important } .affix .icon { position: absolute; right: 4px; top: 4px }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0 } legend { padding: 0; margin-bottom: var(--s2) }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2) }
+.chip { position: relative; cursor: pointer }
+.chip input, .tile input { position: absolute; opacity: 0; pointer-events: none }
+.chip span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: 99px; background: var(--cream); box-shadow: 0 1px 0 rgb(37 41 35 / .1); transition: background var(--ease), color var(--ease) }
+.chip input:checked + span { background: var(--olive); border-color: var(--olive-deep); color: #fffefa; box-shadow: inset 0 2px 4px rgb(0 0 0 / .25) }
+.chip input:focus-visible + span, .tile input:focus-visible + span { outline: 2px solid var(--brass-ink); outline-offset: 2px }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) }
+.tile { position: relative; cursor: pointer }
+@media (max-width: 480px) { .tiles { grid-template-columns: minmax(0, 1fr) } }
+.tile > span { display: block; height: 100%; padding: var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: var(--cream); box-shadow: var(--lift) }
+.tile input:checked + span { border-color: var(--olive); background: var(--sage); box-shadow: inset 0 0 0 1px var(--olive), var(--well) }
+
+.alert { padding: var(--s3) var(--s4); background: var(--danger-bg); color: var(--danger); border-radius: var(--r-m); border-left: 3px solid var(--danger) }
+.paper { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--lift); padding: var(--s5) }
+.loading { display: flex; gap: var(--s3); align-items: center; justify-content: center; padding: var(--s7); color: var(--muted) }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sage); border-top-color: var(--olive); animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.emptystate { display: grid; justify-items: center; gap: var(--s3); text-align: center; padding: var(--s7) var(--s4); color: var(--muted) }
+.emptystate h2 { color: var(--graphite); font-size: var(--t-l) }
+.emptystate .ring { width: 74px; height: 74px; border-radius: 50%; background: var(--cream); box-shadow: var(--lift), inset 0 0 0 10px var(--cream), inset 0 0 0 11px var(--brass) }
+
+/* Food: photograph, or a glazed ceramic plate with a line drawing */
+.food { display: block; overflow: hidden; border-radius: var(--r-m); background: var(--sage); aspect-ratio: 4 / 3 }
+.food img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.96) }
+.food.plate { display: grid; place-items: center; background: #e9e4d8; container-type: size; color: var(--olive) }
+.food.plate svg { width: 62cqmin; height: 62cqmin; padding: 11cqmin; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff, #fbf8f0 60%, #efe9db); box-shadow: 0 0 0 5cqmin var(--cream), 0 0 0 5.8cqmin rgb(181 138 85 / .75), 0 9cqmin 14cqmin rgb(47 65 51 / .24); box-sizing: content-box; max-width: 62cqmin }
+.food.plate svg { width: 40cqmin; height: 40cqmin; stroke-width: 1.6 }
+@container (max-width: 90px) { .food.plate svg { width: 56cqmin; height: 56cqmin; max-width: none; padding: 8cqmin; box-shadow: 0 0 0 3cqmin var(--cream), 0 4cqmin 10cqmin rgb(47 65 51 / .25); stroke-width: 2.6 } }
+
+dialog { border: 0; padding: 0; background: var(--ivory); color: inherit; box-shadow: 0 30px 80px -20px rgb(20 24 20 / .5) }
+dialog::backdrop { background: rgb(37 41 35 / .45) }
+.modal { width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: var(--r-l) }
+.sheet-dialog { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(400px, 100vw); animation: slide-in var(--ease) }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0 } }
+.dialog-body { display: grid; gap: var(--s4); padding: var(--s5) }
+.dialog-body > header { display: flex; justify-content: space-between; align-items: center; gap: var(--s3) }
+@media (max-width: 760px) {
+  .sheet-dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; height: auto; max-height: 88dvh; border-radius: var(--r-l) var(--r-l) 0 0 }
+  h1 { font-size: 1.75rem }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important } }

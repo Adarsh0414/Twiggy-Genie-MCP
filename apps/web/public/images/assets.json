@@ -1,0 +1,327 @@
+[
+ {
+  "id": "dish-mysore-masala-dosa",
+  "file": "dishes/mysore-masala-dosa.webp",
+  "key": "mysore-masala-dosa"
+ },
+ {
+  "id": "dish-masala-dosa",
+  "file": "dishes/masala-dosa.webp",
+  "key": "masala-dosa"
+ },
+ {
+  "id": "dish-chettinad-chicken",
+  "file": "dishes/chettinad-chicken.webp",
+  "key": "chettinad-chicken"
+ },
+ {
+  "id": "dish-rava-upma",
+  "file": "dishes/rava-upma.webp",
+  "key": "rava-upma"
+ },
+ {
+  "id": "dish-idli-sambar",
+  "file": "dishes/idli-sambar.webp",
+  "key": "idli-sambar"
+ },
+ {
+  "id": "dish-medu-vada",
+  "file": "dishes/medu-vada.webp",
+  "key": "medu-vada"
+ },
+ {
+  "id": "dish-lemon-rice",
+  "file": "dishes/lemon-rice.webp",
+  "key": "lemon-rice"
+ },
+ {
+  "id": "dish-veg-manchurian",
+  "file": "dishes/veg-manchurian.webp",
+  "key": "veg-manchurian"
+ },
+ {
+  "id": "dish-kung-pao-chicken",
+  "file": "dishes/kung-pao-chicken.webp",
+  "key": "kung-pao-chicken"
+ },
+ {
+  "id": "dish-chilli-paneer",
+  "file": "dishes/chilli-paneer.webp",
+  "key": "chilli-paneer"
+ },
+ {
+  "id": "dish-schezwan-fried-rice",
+  "file": "dishes/schezwan-fried-rice.webp",
+  "key": "schezwan-fried-rice"
+ },
+ {
+  "id": "dish-egg-fried-rice",
+  "file": "dishes/egg-fried-rice.webp",
+  "key": "egg-fried-rice"
+ },
+ {
+  "id": "dish-veg-hakka-noodles",
+  "file": "dishes/veg-hakka-noodles.webp",
+  "key": "veg-hakka-noodles"
+ },
+ {
+  "id": "dish-paneer-biryani",
+  "file": "dishes/paneer-biryani.webp",
+  "key": "paneer-biryani"
+ },
+ {
+  "id": "dish-egg-biryani",
+  "file": "dishes/egg-biryani.webp",
+  "key": "egg-biryani"
+ },
+ {
+  "id": "dish-veg-dum-biryani",
+  "file": "dishes/veg-dum-biryani.webp",
+  "key": "veg-dum-biryani"
+ },
+ {
+  "id": "dish-mutton-biryani",
+  "file": "dishes/mutton-biryani.webp",
+  "key": "mutton-biryani"
+ },
+ {
+  "id": "dish-hyderabadi-chicken-biryani",
+  "file": "dishes/hyderabadi-chicken-biryani.webp",
+  "key": "hyderabadi-chicken-biryani"
+ },
+ {
+  "id": "dish-pav-bhaji",
+  "file": "dishes/pav-bhaji.webp",
+  "key": "pav-bhaji"
+ },
+ {
+  "id": "dish-vada-pav",
+  "file": "dishes/vada-pav.webp",
+  "key": "vada-pav"
+ },
+ {
+  "id": "dish-pani-puri",
+  "file": "dishes/pani-puri.webp",
+  "key": "pani-puri"
+ },
+ {
+  "id": "dish-dabeli",
+  "file": "dishes/dabeli.webp",
+  "key": "dabeli"
+ },
+ {
+  "id": "dish-bhel-puri",
+  "file": "dishes/bhel-puri.webp",
+  "key": "bhel-puri"
+ },
+ {
+  "id": "dish-chicken-kathi-roll",
+  "file": "dishes/chicken-kathi-roll.webp",
+  "key": "chicken-kathi-roll"
+ },
+ {
+  "id": "dish-sprouts-chaat",
+  "file": "dishes/sprouts-chaat.webp",
+  "key": "sprouts-chaat"
+ },
+ {
+  "id": "dish-paneer-tikka-salad",
+  "file": "dishes/paneer-tikka-salad.webp",
+  "key": "paneer-tikka-salad"
+ },
+ {
+  "id": "dish-millet-khichdi",
+  "file": "dishes/millet-khichdi.webp",
+  "key": "millet-khichdi"
+ },
+ {
+  "id": "dish-grilled-chicken-bowl",
+  "file": "dishes/grilled-chicken-bowl.webp",
+  "key": "grilled-chicken-bowl"
+ },
+ {
+  "id": "dish-quinoa-salad",
+  "file": "dishes/quinoa-salad.webp",
+  "key": "quinoa-salad"
+ },
+ {
+  "id": "dish-rasmalai",
+  "file": "dishes/rasmalai.webp",
+  "key": "rasmalai"
+ },
+ {
+  "id": "dish-fruit-custard",
+  "file": "dishes/fruit-custard.webp",
+  "key": "fruit-custard"
+ },
+ {
+  "id": "dish-peanut-chikki",
+  "file": "dishes/peanut-chikki.webp",
+  "key": "peanut-chikki"
+ },
+ {
+  "id": "dish-gulab-jamun",
+  "file": "dishes/gulab-jamun.webp",
+  "key": "gulab-jamun"
+ },
+ {
+  "id": "dish-chocolate-brownie",
+  "file": "dishes/chocolate-brownie.webp",
+  "key": "chocolate-brownie"
+ },
+ {
+  "id": "dish-jeera-rice",
+  "file": "dishes/jeera-rice.webp",
+  "key": "jeera-rice"
+ },
+ {
+  "id": "dish-chole-bhature",
+  "file": "dishes/chole-bhature.webp",
+  "key": "chole-bhature"
+ },
+ {
+  "id": "dish-dal-makhani",
+  "file": "dishes/dal-makhani.webp",
+  "key": "dal-makhani"
+ },
+ {
+  "id": "dish-aloo-paratha",
+  "file": "dishes/aloo-paratha.webp",
+  "key": "aloo-paratha"
+ },
+ {
+  "id": "dish-rogan-josh",
+  "file": "dishes/rogan-josh.webp",
+  "key": "rogan-josh"
+ },
+ {
+  "id": "dish-butter-chicken",
+  "file": "dishes/butter-chicken.webp",
+  "key": "butter-chicken"
+ },
+ {
+  "id": "dish-paneer-butter-masala",
+  "file": "dishes/paneer-butter-masala.webp",
+  "key": "paneer-butter-masala"
+ },
+ {
+  "id": "dish-kadai-paneer",
+  "file": "dishes/kadai-paneer.webp",
+  "key": "kadai-paneer"
+ },
+ {
+  "id": "dish-veg-thali-coastal",
+  "file": "dishes/veg-thali-coastal.webp",
+  "key": "veg-thali-coastal"
+ },
+ {
+  "id": "dish-fish-fry",
+  "file": "dishes/fish-fry.webp",
+  "key": "fish-fry"
+ },
+ {
+  "id": "dish-crab-masala",
+  "file": "dishes/crab-masala.webp",
+  "key": "crab-masala"
+ },
+ {
+  "id": "dish-prawn-curry",
+  "file": "dishes/prawn-curry.webp",
+  "key": "prawn-curry"
+ },
+ {
+  "id": "cuisine-biryani",
+  "file": "restaurants/cuisine-biryani.webp",
+  "key": "biryani"
+ },
+ {
+  "id": "cuisine-chinese",
+  "file": "restaurants/cuisine-chinese.webp",
+  "key": "chinese"
+ },
+ {
+  "id": "cuisine-desserts",
+  "file": "restaurants/cuisine-desserts.webp",
+  "key": "desserts"
+ },
+ {
+  "id": "cuisine-healthy",
+  "file": "restaurants/cuisine-healthy.webp",
+  "key": "healthy"
+ },
+ {
+  "id": "cuisine-north-indian",
+  "file": "restaurants/cuisine-north-indian.webp",
+  "key": "north-indian"
+ },
+ {
+  "id": "cuisine-seafood",
+  "file": "restaurants/cuisine-seafood.webp",
+  "key": "seafood"
+ },
+ {
+  "id": "cuisine-south-indian",
+  "file": "restaurants/cuisine-south-indian.webp",
+  "key": "south-indian"
+ },
+ {
+  "id": "cuisine-street-food",
+  "file": "restaurants/cuisine-street-food.webp",
+  "key": "street-food"
+ },
+ {
+  "id": "bg-login",
+  "file": "backgrounds/login.webp",
+  "key": ""
+ },
+ {
+  "id": "bg-signup",
+  "file": "backgrounds/signup.webp",
+  "key": ""
+ },
+ {
+  "id": "bg-onboarding",
+  "file": "backgrounds/onboarding.webp",
+  "key": ""
+ },
+ {
+  "id": "bg-browse",
+  "file": "backgrounds/browse.webp",
+  "key": ""
+ },
+ {
+  "id": "bg-orders",
+  "file": "backgrounds/orders.webp",
+  "key": ""
+ },
+ {
+  "id": "bg-chat",
+  "file": "backgrounds/chat.webp",
+  "key": ""
+ },
+ {
+  "id": "bg-profile",
+  "file": "backgrounds/profile.webp",
+  "key": ""
+ },
+ {
+  "id": "mascot-idle",
+  "file": "mascot/genie-chef-idle.webp",
+  "key": ""
+ },
+ {
+  "id": "mascot-wave",
+  "file": "mascot/genie-chef-wave.webp",
+  "key": ""
+ },
+ {
+  "id": "mascot-thinking",
+  "file": "mascot/genie-chef-thinking.webp",
+  "key": ""
+ },
+ {
+  "id": "mascot-celebrate",
+  "file": "mascot/genie-chef-celebrate.webp",
+  "key": ""
+ }
+]
