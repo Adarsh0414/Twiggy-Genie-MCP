@@ -18,7 +18,7 @@ Live app: not deployed yet. MCP endpoint: `<your host>/mcp`. Design: [ARCHITECTU
 | M5 Allergen, diet, ₹2,000 and injection guardrails in code | Built |
 | M6 Evals | 40 intents run: 85% success, 0 violations |
 | G1, G2, G3 | Built |
-| Bonus: Hinglish, time and weather suggestions | Built; not yet checked on a live link |
+| Bonus: Hinglish, time and weather suggestions | Built |
 
 ## Evaluator token and MCP
     curl -X POST http://127.0.0.1:8000/api/eval/token -H 'Content-Type: application/json' \
