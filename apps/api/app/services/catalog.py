@@ -71,7 +71,8 @@ def wanted(query, r, d):
     return all(w.rstrip("s") in text for w in words)
 
 def search(s, user_id, query=None, city=None, cuisine=None, min_rating=None, max_dish_price=None,
-           max_eta_minutes=None, min_dish_rating=None, max_spice_level=None, limit=10, min_spice_level=None):
+           max_eta_minutes=None, min_dish_rating=None, max_spice_level=None, limit=10, min_spice_level=None,
+           veg_only=False):
     p = s.get(Profile, user_id)
     city = city or p.city
     if not s.get(CityCentroid, city):
@@ -103,11 +104,13 @@ def search(s, user_id, query=None, city=None, cuisine=None, min_rating=None, max
     found, closed, pricey = {}, set(), False
     pairs = s.execute(stmt).all()
     exact = any(q in d.name.lower() or q in r.name.lower() or q in r.display_name.lower() for r, d in pairs)
-    veg_only = bool(re.search(r"(?<!non )(?<!non-)\b(veg|vegetarian)\b", q))
+    asked_veg = bool(re.search(r"(?<!non )(?<!non-)\b(veg|vegetarian)\b", q))
     for r, d in pairs:
         if q and exact and q not in d.name.lower() and q not in r.name.lower() and q not in r.display_name.lower():
             continue
-        if q and not exact and (not wanted(q, r, d) or (veg_only and d.veg_type != "veg")):
+        if q and not exact and (not wanted(q, r, d) or (asked_veg and d.veg_type != "veg")):
+            continue
+        if veg_only and d.veg_type != "veg":
             continue
         if ineligible_reason({"veg_type": d.veg_type, "jain_friendly": d.jain_friendly,
                               "allergens": d.allergens}, p.diet, p.allergens):
@@ -128,7 +131,8 @@ def search(s, user_id, query=None, city=None, cuisine=None, min_rating=None, max
             for r, ds in found.values()]
     rows.sort(key=lambda x: (-x["top_dishes"][0]["rating"], -x["rating"], x["best_dish_eta_minutes"], x["restaurant_id"]))
     return {"ok": True, "restaurants": rows[:max(1, min(limit, 20))], "eta_approximate": where[2],
-            "applied_constraints": {"diet": p.diet, "allergens": p.allergens, "max_dish_price": cap, "city": city},
+            "applied_constraints": {"diet": p.diet, "allergens": p.allergens, "max_dish_price": cap, "city": city,
+                                    "veg_only": veg_only},
             "message": "OK" if rows else why_empty(city, cap, len(closed), pricey)}
 
 def menu(s, user_id, restaurant_id, max_price=None, max_spice_level=None, min_rating=None):

@@ -4,7 +4,7 @@
 Backend and REST API, 8 MCP tools, Genie chat agent, React web app, budget and safety rules, order flow with live status in chat, usual dishes, Hinglish ordering, time and weather suggestions, opening hours, account deletion, Game Zone, installable PWA.
 
 ## Checked
-- All 195 tests pass, browser tests included (SQLite).
+- All 204 tests pass, browser tests included (SQLite).
 - Agent evals with real Gemini: 34/40 (85%), 0 constraint violations.
 - MCP Inspector, local: all 8 tools; order placed; reused confirmation ID refused.
 - Production web app: sign-up, ordering, tracking and allergen restrictions.

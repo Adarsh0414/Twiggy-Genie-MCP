@@ -1,7 +1,7 @@
 # Test results
 
 ## Latest (26 Dec 2026, SQLite)
-All 195 tests pass, browser tests included, run in batches.
+All 204 tests pass, browser tests included.
 
 ## Other checks
 - PostgreSQL 16 (an earlier build): 90 passed, 1 skipped.

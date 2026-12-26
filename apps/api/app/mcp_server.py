@@ -102,10 +102,13 @@ def build(engine):
     def search_restaurants(ctx: Context, query: str | None = None, city: str | None = None,
                            cuisine: str | None = None, min_rating: Rating = None, max_dish_price: Price = None,
                            max_eta_minutes: Price = None, max_spice_level: Spice = None, min_spice_level: Spice = None,
-                           limit: Annotated[int, Field(ge=1, le=20)] = 10) -> SearchResult:
+                           limit: Annotated[int, Field(ge=1, le=20)] = 10,
+                           veg_only: Annotated[bool, Field(strict=True, description=
+                               "Only vegetarian dishes (no egg or meat). Adds to the saved diet "
+                               "and allergen rules and never relaxes them.")] = False) -> SearchResult:
         """Find open restaurants with safe dishes. Spice is 0-5; for "spicy" pass min_spice_level=3."""
         return run(ctx, SearchResult, catalog.search, query, city, cuisine, min_rating, max_dish_price,
-                   max_eta_minutes, None, max_spice_level, limit, min_spice_level)
+                   max_eta_minutes, None, max_spice_level, limit, min_spice_level, veg_only)
 
     @mcp.tool()
     def get_menu(ctx: Context, restaurant_id: str, max_price: Price = None,

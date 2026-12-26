@@ -44,7 +44,7 @@ For the system diagram and approval flow, see `../architecture/ARCHITECTURE.md`.
 | `POST /api/auth/signup`, `login`, `logout` | Accounts |
 | `GET /api/me`, `PATCH /api/me/profile`, `DELETE /api/me` | Profile and account deletion |
 | `POST /api/eval/token` | Evaluator user and token |
-| `GET /api/browse`, `/api/restaurants`, `/api/restaurants/{id}/menu` | Discovery |
+| `GET /api/browse`, `/api/restaurants`, `/api/restaurants/{id}/menu` | Discovery (`/api/restaurants` takes optional `veg_only=true`) |
 | `GET /api/cart`, `POST /api/cart/items`, `POST /api/cart/high-value-ack` | Cart |
 | `POST /api/orders/preview`, `/api/orders/place` | Checkout |
 | `GET /api/orders`, `/api/orders/{id}`, `POST /api/orders/{id}/cancel` | Orders |
@@ -54,6 +54,8 @@ For the system diagram and approval flow, see `../architecture/ARCHITECTURE.md`.
 
 ## MCP tools (`/mcp`)
 `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+
+`search_restaurants` takes an optional boolean `veg_only` (default `false`): vegetarian dishes only, on top of the saved diet and allergen rules. It applies to search, not `get_menu` or Browse.
 
 ## Web app (`apps/web/src`)
 | Path | What it does |

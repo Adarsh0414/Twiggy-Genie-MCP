@@ -161,6 +161,8 @@ Claude Desktop, through the `mcp-remote` bridge (needs Node.js), in `claude_desk
 | `track_order` | Show an order's status and history |
 | `cancel_order` | Cancel an order that is PLACED or ACCEPTED |
 
+`search_restaurants` and `GET /api/restaurants` accept `veg_only=true` to show only vegetarian dishes (no egg or meat). It is an extra filter for that search, not a replacement for the diet profile: saved diet and allergens still apply. It filters dishes, so a listed restaurant is not necessarily pure veg.
+
 ## Rules enforced in code
 - Diet and listed allergens are checked at add, preview and place; egg dishes count as egg. Cross-contamination cannot be ruled out.
 - One restaurant per cart. Closed restaurants are refused. Totals are dish price × quantity; the dataset has no fees.
@@ -255,7 +257,7 @@ Rating filters mean minimum restaurant rating. A price band includes its lower p
 
 ## Verification status (26 Dec 2026)
 ### Before deployment (local server)
-- SQLite: all 195 tests pass, browser tests included.
+- SQLite: all 204 tests pass, browser tests included.
 - MCP Inspector CLI: all 8 tools, including refusal of made-up and reused confirmation IDs.
 - MCP Inspector (run by me): an order was placed from search to confirmation, and reusing the confirmation ID was refused. [Order](docs/testing/mcp-inspector-order.png) · [Refusal](docs/testing/mcp-inspector-refused.png)
 - Multi-turn chat scenarios, tested by me.

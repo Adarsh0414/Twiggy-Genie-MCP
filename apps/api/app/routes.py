@@ -85,9 +85,11 @@ def register(app, db, principal):
                     max_eta_minutes: int | None = Query(None, ge=1), min_dish_rating: float | None = Query(None, ge=0, le=5),
                     max_spice_level: int | None = Query(None, ge=0, le=5), limit: int = Query(10, ge=1, le=20),
                     min_spice_level: int | None = Query(None, ge=0, le=5),
+                    veg_only: bool = False,
                     who=Depends(principal), s: Session = Depends(db)):
         return reply(catalog.search(s, who[0], query, city, cuisine, min_rating, max_dish_price,
-                                    max_eta_minutes, min_dish_rating, max_spice_level, limit, min_spice_level))
+                                    max_eta_minutes, min_dish_rating, max_spice_level, limit, min_spice_level,
+                                    veg_only=veg_only))
 
     @app.get("/api/restaurants/{restaurant_id}/menu")
     def menu(restaurant_id: str, max_price: int | None = None, max_spice_level: int | None = None,
